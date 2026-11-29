@@ -26,16 +26,12 @@
   audio.addEventListener('seeked', mark);
 })();
 
-/* MAN·TRA: la banda del jueves 26 es para gente cercana. Se oculta a quien llega desde redes (instagram, facebook, youtube)
-   y para todos desde el jue 26 a las 22:30 de Chile. Sin JS, la banda se ve (es lo seguro para quien llega por correo o 1 a 1). */
+/* MAN·TRA: cierre real de inscripciones el sáb 5-dic a las 10:00 de Chile (13:00 UTC), decisión de Satya del dom 29-nov.
+   El <head> ya pone la clase si la página se abre después; esto la pone a la hora exacta si la página quedó abierta. */
 (function () {
-  var band = document.querySelector('.jueves-band');
-  if (!band) return;
-  var src = '';
-  try { src = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase(); } catch (e) {}
-  var social = ['instagram', 'facebook', 'youtube', 'ig', 'fb', 'yt'].indexOf(src) !== -1;
-  var vencida = Date.now() > Date.parse('2026-11-27T01:30:00Z');
-  if (social || vencida) band.hidden = true;
+  var t = Date.parse('2026-12-05T13:00:00Z') - Date.now();
+  if (t <= 0) { document.documentElement.classList.add('mantra-cerrado'); return; }
+  if (t < 2147000000) setTimeout(function () { document.documentElement.classList.add('mantra-cerrado'); }, t);
 })();
 
 /* MAN·TRA: video de la landing. Fachada con póster local; al tocar se carga el iframe youtube-nocookie (no listado). */
