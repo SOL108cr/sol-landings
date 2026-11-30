@@ -47,3 +47,6 @@
 # Mini landing del encuentro del jueves 26-nov: no indexar
 /jueves*
   X-Robots-Tag: noindex, nofollow
+
+/satsang*
+  X-Robots-Tag: noindex, nofollow

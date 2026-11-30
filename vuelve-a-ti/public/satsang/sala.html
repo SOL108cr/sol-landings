@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a0f1c">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sala del Satsang · School of Love</title>
+  <meta name="description" content="Sala de la retransmisión abierta del Satsang de los lunes con Satya.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--night:#2a0f1c;--night-2:#431a20;--ember:#6b2a17;--cream:#fbf4e8;--paper:#fffaf2;--line:#d6bd9b;--ink:#2b1710;--muted:#573f31;--gold:#e8b25a;--gold-2:#f4c378;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Montserrat',Arial,Helvetica,sans-serif}
+    *{box-sizing:border-box}
+    html{background:#2a0f1c}
+    body{margin:0;background:linear-gradient(170deg,var(--night) 0%,var(--night-2) 60%,#2a0f1c 100%);color:var(--paper);font-family:var(--sans);font-weight:500;font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+    a{color:var(--gold-2)}
+    .wrap{width:min(980px,calc(100% - 32px));margin-inline:auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid #e8b25a2b}
+    .wordmark{font-weight:800;font-size:13px;letter-spacing:.19em;line-height:1.4}
+    .wordmark span{display:block;letter-spacing:.28em;font-size:9px;font-weight:600;margin-top:3px;color:#e9d3b4}
+    .top-note{font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--gold)}
+    .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+    h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0}
+    h1{font-size:clamp(40px,7vw,72px);margin-bottom:14px}
+    h1 em,h2 em{font-style:italic;color:var(--gold-2)}
+    .intro{padding:34px 0 22px;text-align:center}
+    .intro p{max-width:640px;margin:0 auto 8px;color:#f3e3cb}
+    .frame{position:relative;aspect-ratio:16/9;background:#1b0911;border:1px solid #e8b25a40;border-radius:8px;overflow:hidden;box-shadow:0 24px 60px #00000066}
+    .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:radial-gradient(circle at 50% 38%,#5a2026 0%,#2a0f1c 66%)}
+    .wait b{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3.6vw,38px);line-height:1.2}
+    .wait small{display:block;color:#f0dcc0;font-size:13.5px;font-weight:600;margin-top:8px}
+    .count{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(34px,6vw,60px);color:var(--gold);margin-top:10px;font-variant-numeric:lining-nums tabular-nums}
+    .enter{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 30px;margin-top:16px;border:0;border-radius:5px;background:var(--gold);color:#2b1008;font-family:var(--sans);font-weight:800;font-size:17px;cursor:pointer}
+    .enter:hover{background:var(--gold-2)}
+    .enter:focus-visible,.btn:focus-visible{outline:3px solid #fff3df;outline-offset:3px}
+    .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:12px 0 0;font-size:14px;color:#ecd9bd}
+    .bar button{min-height:44px;padding:8px 16px;border:1px solid #f1d8a688;border-radius:4px;background:transparent;color:#fbe9c8;font-family:var(--sans);font-weight:700;font-size:14px;cursor:pointer}
+    .prep{border:1px solid #e8b25a33;border-radius:8px;padding:18px 20px;margin:18px 0 0;background:#ffffff0d}
+    .prep p{margin:0;color:#f3e3cb;font-size:15.5px}
+    .closed{padding:26px 0 4px;text-align:center}
+    .closed p{color:#f3e3cb;max-width:620px;margin:0 auto 10px}
+    .cta{display:grid;gap:14px;margin:30px 0 8px;opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.6,.2,1)}
+    .cta.show{opacity:1;transform:none}
+    .card{background:var(--cream);color:var(--ink);border-radius:8px;padding:26px 22px}
+    .card .eyebrow{color:#8a5a14}
+    .card h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px;color:var(--ink)}
+    .card h2 em{color:#7a3a12}
+    .card p{color:var(--muted);margin:0 0 12px;font-size:16px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:4px;text-decoration:none;font-weight:800;font-size:16px;background:#7a2a12;color:#fffaf2;margin-top:4px}
+    .btn:hover{background:#611f0c}
+    .card.soft{background:#ffffff12;color:var(--paper);border:1px solid #f1d8a640}
+    .card.soft h2{color:#fff3df}
+    .card.soft h2 em{color:var(--gold-2)}
+    .card.soft p{color:#f3e3cb}
+    .card.soft .eyebrow{color:var(--gold)}
+    .btn.light{background:var(--gold);color:#2b1008}
+    .btn.light:hover{background:var(--gold-2)}
+    footer{padding:40px 0 30px;text-align:center;font-size:12px;font-weight:600;color:#d9c2a3;letter-spacing:.08em}
+    [hidden]{display:none!important}
+    @media (min-width:820px){.cta{grid-template-columns:1.15fr 1fr}.top-note{display:inline}}
+    @media (max-width:560px){.top-note{display:none}.intro{padding-top:24px}}
+    @media (prefers-reduced-motion:reduce){.cta{transition:none}}
+  </style>
+  <script src="/satsang/config.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="wordmark">SATSANG<span>SCHOOL OF LOVE</span></span>
+      <span class="top-note" id="top-fecha">RETRANSMISIÓN · 21:00 DE CHILE</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">LA SALA</p>
+      <h1>Elige tú <em>qué repetir.</em></h1>
+      <p>Busca un lugar tranquilo, siéntate con la espalda recta y, si puedes, ponte audífonos. Vívelo como si fuera en vivo: todos lo vemos al mismo tiempo.</p>
+    </section>
+
+    <section id="estado-espera" hidden>
+      <div class="frame"><div class="wait">
+        <b id="w-titulo">La retransmisión parte a las 21:00 de Chile</b>
+        <small>18:00 México y Centroamérica · 19:00 Colombia, Perú y Ecuador · 20:00 Bolivia y Venezuela</small>
+        <div class="count" id="cuenta" aria-live="polite"></div>
+      </div></div>
+      <div class="prep"><p>Mientras esperas: ten a mano un vaso de agua y un cojín. Cierra las otras pestañas y silencia el teléfono. Lo más importante pasa en el silencio del final.</p></div>
+    </section>
+
+    <section id="estado-vivo" hidden>
+      <div class="frame" id="marco">
+        <div class="wait" id="puerta">
+          <b>Ya empezamos</b>
+          <small id="p-donde">La retransmisión ya empezó. Entras donde va.</small>
+          <button class="enter" type="button" id="entrar">Entrar a la sala</button>
+        </div>
+      </div>
+      <div class="bar" id="barra" hidden>
+        <span>Si se corta o lo pausaste, vuelve donde va el grupo.</span>
+        <button type="button" id="al-vivo">Volver al vivo</button>
+      </div>
+    </section>
+
+    <section id="estado-cerrado" class="closed" hidden>
+      <p class="eyebrow">ESTA RETRANSMISIÓN YA TERMINÓ</p>
+      <p>Gracias por querer vivirlo. La retransmisión abierta fue solo esta noche. El Satsang es cada lunes en vivo, a la 1 de la tarde de Chile, dentro de Portal Origen.</p>
+    </section>
+
+    <section class="cta" id="cta" hidden aria-label="Si quieres seguir">
+      <div class="card" id="card-mantra">
+        <p class="eyebrow">SI QUIERES QUE EL MANTRA SE QUEDE</p>
+        <h2>MAN·TRA: <em>40 días cantando con Satya.</em></h2>
+        <p>Lo que viviste esta noche, todos los días: una práctica guiada de mantra, en grupo, desde tu casa. Empezó el sábado 28 y cada persona cuenta sus 40 días desde el día en que entra.</p>
+        <p id="mantra-plazo">Las inscripciones cierran el sábado 5 de diciembre a las 10:00 de Chile.</p>
+        <a class="btn" id="a-mantra" href="/mantra?utm_source=satsang_abierto&amp;utm_medium=sala&amp;utm_campaign=satsang_abierto">Conocer MAN·TRA</a>
+      </div>
+      <div class="card soft">
+        <p class="eyebrow">O EMPIEZA POR AQUÍ</p>
+        <h2>Portal Origen, <em>cada lunes.</em></h2>
+        <p>Nuestra escuela online: el Satsang en vivo de cada lunes, meditaciones guiadas y cursos para practicar en compañía. Cuesta menos que un café a la semana.</p>
+        <a class="btn light" id="a-portal" href="https://portal.schooloflove.cl?utm_source=satsang_abierto&amp;utm_medium=sala&amp;utm_campaign=satsang_abierto">Conocer Portal Origen</a>
+      </div>
+    </section>
+
+    <footer>SCHOOL OF LOVE · SATYA Y NAVKIRAN</footer>
+  </div>
+
+  <script>
+  (function(){
+    var C = window.SATSANG || {};
+    var p = new URLSearchParams(location.search);
+    var forzar = p.get('vista'); // prueba: ?vista=espera | vivo | cerrado
+    var inicio = Date.parse(C.inicio), abre = Date.parse(C.abreSala);
+    var dura = (C.duracionSeg > 0 ? C.duracionSeg : 75 * 60) * 1000;
+    var fin = inicio + dura, mantraCierra = Date.parse(C.mantraCierra);
+    var r = (p.get('r') || 'directo').replace(/[^a-z0-9_-]/gi,'').slice(0,20);
+    function $(id){ return document.getElementById(id); }
+
+    // Origen en los enlaces
+    ['a-mantra','a-portal'].forEach(function(id){ var a = $(id); if (a) a.href = a.href.replace('utm_medium=sala', 'utm_medium=sala_' + r); });
+    if (Date.now() > mantraCierra) $('card-mantra').hidden = true;
+
+    var cta = $('cta');
+    function mostrarCta(){
+      if (!cta.hidden) return;
+      cta.hidden = false;
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ cta.classList.add('show'); }); });
+    }
+
+    function estadoAhora(){
+      var t = Date.now();
+      if (forzar) return forzar;
+      if (t < inicio) return 'espera';
+      if (t < fin) return 'vivo';
+      return 'cerrado';
+    }
+    var estado = estadoAhora();
+
+    if (estado === 'espera'){
+      $('estado-espera').hidden = false;
+      var el = $('cuenta');
+      if (Date.now() < abre && !forzar) $('w-titulo').textContent = 'La sala abre a las 20:50 y la retransmisión parte a las 21:00 de Chile';
+      (function tick(){
+        var ms = inicio - Date.now();
+        if (ms <= 0 && !forzar){ location.reload(); return; }
+        if (ms < 0) ms = 0;
+        var h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), s = Math.floor(ms%60000/1000);
+        el.textContent = h >= 1 ? ('Faltan ' + h + ' h ' + (m < 10 ? '0' : '') + m + ' min') : ('Faltan ' + m + ' min ' + (s < 10 ? '0' : '') + s + ' s');
+        setTimeout(tick, 1000);
+      })();
+    }
+
+    if (estado === 'cerrado'){
+      $('estado-cerrado').hidden = false;
+      mostrarCta();
+    }
+
+    if (estado === 'vivo'){
+      $('estado-vivo').hidden = false;
+      if (!C.videoId && !forzar){
+        $('puerta').querySelector('b').textContent = 'Estamos abriendo la sala';
+        $('p-donde').textContent = 'Esta página se actualiza sola en un minuto.';
+        $('entrar').hidden = true;
+        setTimeout(function(){ location.reload(); }, 60000);
+        return;
+      }
+      var desfase = function(){ return Math.max(0, Math.floor((Date.now() - inicio) / 1000)); };
+      if (desfase() < 60) $('p-donde').textContent = 'Está empezando. Entra cuando estés listo.';
+      var f = null, ultimaSenal = 0, duracion = 0;
+      var umbral = C.ctaSeg > 0 ? C.ctaSeg : null;
+      function cmd(func, args){ try { f.contentWindow.postMessage(JSON.stringify({event:'command', func:func, args:args || []}), '*'); } catch(e) {} }
+      function alVivo(){ var s = desfase(); cmd('seekTo', [s, true]); cmd('playVideo'); }
+      function avisarEntrada(){
+        if (!C.formSala) return;
+        try {
+          var g = JSON.parse(localStorage.getItem((C.clave || 'satsang') + '-registro') || 'null');
+          if (!g || !g.e) return;
+          var fd = new FormData(); fd.append('fields[name]', g.n || ''); fd.append('fields[email]', g.e); fd.append('fields[fuente]', 'sala_' + (C.clave || '')); fd.append('ml-submit', '1'); fd.append('anticsrf', 'true');
+          var u = 'https://assets.mailerlite.com/jsonp/2197783/forms/' + C.formSala + '/subscribe';
+          if (!(navigator.sendBeacon && navigator.sendBeacon(u, fd))) fetch(u, { method: 'POST', body: fd, mode: 'no-cors', keepalive: true, referrerPolicy: 'no-referrer' }).catch(function(){});
+        } catch(e) {}
+      }
+      $('entrar').addEventListener('click', function(){
+        var s = desfase();
+        if (s * 1000 >= dura){ location.reload(); return; }
+        f = document.createElement('iframe');
+        f.title = 'Satsang · retransmisión';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        var id = C.videoId || 'H0Nt_mNUfIc'; // muestra solo para ?vista=vivo
+        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0&playsinline=1&autoplay=1&enablejsapi=1&start=' + s + '&origin=' + encodeURIComponent(location.origin);
+        $('puerta').remove();
+        $('marco').appendChild(f);
+        $('barra').hidden = false;
+        f.addEventListener('load', function(){
+          var listen = function(){ try { f.contentWindow.postMessage(JSON.stringify({event:'listening', id:1, channel:'widget'}), '*'); } catch(e) {} };
+          listen(); setTimeout(listen, 1500); setTimeout(listen, 4000);
+          setTimeout(alVivo, 2500);
+        });
+        avisarEntrada();
+      });
+      $('al-vivo').addEventListener('click', alVivo);
+      window.addEventListener('message', function(ev){
+        var host = ''; try { host = (new URL(ev.origin)).hostname; } catch(e) { return; }
+        if (!/youtube(-nocookie)?\.com$/.test(host)) return;
+        var d; try { d = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data; } catch(e) { return; }
+        if (!d || !d.info) return;
+        ultimaSenal = Date.now();
+        if (d.info.duration) duracion = d.info.duration;
+        var t = d.info.currentTime;
+        if (typeof t === 'number'){
+          if (umbral && t >= umbral) mostrarCta();
+        }
+        if (d.info.playerState === 0) mostrarCta(); // terminó
+      });
+      // Respaldo por reloj: la invitación aparece en el segundo ctaSeg o, si no hay, al terminar (no interrumpe el silencio del final)
+      var faltaCta = (inicio + (umbral ? umbral * 1000 : dura)) - Date.now();
+      setTimeout(mostrarCta, Math.max(0, faltaCta));
+      setTimeout(function(){ location.reload(); }, Math.max(0, fin - Date.now()) + 5000);
+    }
+  })();
+  </script>
+</body>
+</html>
