@@ -9,6 +9,7 @@ window.SATSANG = {
   duracionSeg: 3127,                   // duración del video editado (52:07)
   videoId: 'bzn9U3tf6H8',              // YouTube no listado, versión editada (sin participantes)
   ctaSeg: 0,                           // segundo en que aparece la invitación (0 = al terminar el video)
+  grabacionHasta: '2026-12-01T23:00:00Z', // mar 1-dic 20:00 de Chile: la grabación abierta (excepción pedida por Satya el lun 30, 21:20)
   mantraCierra: '2026-12-05T13:00:00Z',// sáb 5-dic 10:00 de Chile: cierre real de MAN·TRA
   formInscritos: '205562916022257021', // grupo «Satsang abierto · lun 30-nov · inscritos»
   formSala: ''                         // opcional: formulario «entró a la sala»

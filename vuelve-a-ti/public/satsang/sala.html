@@ -105,7 +105,7 @@
 
     <section id="estado-cerrado" class="closed" hidden>
       <p class="eyebrow">ESTA RETRANSMISIÓN YA TERMINÓ</p>
-      <p>Gracias por querer vivirlo. La retransmisión abierta fue solo esta noche. El Satsang es cada lunes en vivo, a la 1 de la tarde de Chile, dentro de Portal Origen.</p>
+      <p>Gracias por querer vivirlo. Esta retransmisión abierta ya cerró. El Satsang es cada lunes en vivo, a la 1 de la tarde de Chile, dentro de Portal Origen.</p>
     </section>
 
     <section class="cta" id="cta" hidden aria-label="Si quieres seguir">
@@ -131,10 +131,11 @@
   (function(){
     var C = window.SATSANG || {};
     var p = new URLSearchParams(location.search);
-    var forzar = p.get('vista'); // prueba: ?vista=espera | vivo | cerrado
+    var forzar = p.get('vista'); // prueba: ?vista=espera | vivo | grabacion | cerrado
     var inicio = Date.parse(C.inicio), abre = Date.parse(C.abreSala);
     var dura = (C.duracionSeg > 0 ? C.duracionSeg : 75 * 60) * 1000;
     var fin = inicio + dura, mantraCierra = Date.parse(C.mantraCierra);
+    var grabHasta = Date.parse(C.grabacionHasta || '') || 0;
     var r = (p.get('r') || 'directo').replace(/[^a-z0-9_-]/gi,'').slice(0,20);
     function $(id){ return document.getElementById(id); }
 
@@ -154,6 +155,7 @@
       if (forzar) return forzar;
       if (t < inicio) return 'espera';
       if (t < fin) return 'vivo';
+      if (t < grabHasta) return 'grabacion';
       return 'cerrado';
     }
     var estado = estadoAhora();
@@ -177,7 +179,16 @@
       mostrarCta();
     }
 
-    if (estado === 'vivo'){
+    var grab = estado === 'grabacion';
+    if (grab){
+      $('top-fecha').textContent = 'GRABACIÓN · HASTA EL MARTES 1, 20:00 DE CHILE';
+      var intro = document.querySelector('.intro p:not(.eyebrow)');
+      if (intro) intro.textContent = 'Busca un lugar tranquilo, siéntate con la espalda recta y, si puedes, ponte audífonos. Vívelo como si fuera en vivo: de principio a fin, sin pausas. Lo más importante pasa en el silencio del final.';
+      $('puerta').querySelector('b').textContent = 'La grabación del lunes';
+      $('p-donde').textContent = 'Queda abierta hasta el martes 1 a las 20:00 de Chile. Parte desde el inicio.';
+      $('entrar').textContent = 'Ver la grabación';
+    }
+    if (estado === 'vivo' || grab){
       $('estado-vivo').hidden = false;
       if (!C.videoId && !forzar){
         $('puerta').querySelector('b').textContent = 'Estamos abriendo la sala';
@@ -186,8 +197,8 @@
         setTimeout(function(){ location.reload(); }, 60000);
         return;
       }
-      var desfase = function(){ return Math.max(0, Math.floor((Date.now() - inicio) / 1000)); };
-      if (desfase() < 60) $('p-donde').textContent = 'Está empezando. Entra cuando estés listo.';
+      var desfase = function(){ return grab ? 0 : Math.max(0, Math.floor((Date.now() - inicio) / 1000)); };
+      if (!grab && desfase() < 60) $('p-donde').textContent = 'Está empezando. Entra cuando estés listo.';
       var f = null, ultimaSenal = 0, duracion = 0;
       var umbral = C.ctaSeg > 0 ? C.ctaSeg : null;
       function cmd(func, args){ try { f.contentWindow.postMessage(JSON.stringify({event:'command', func:func, args:args || []}), '*'); } catch(e) {} }
@@ -213,11 +224,12 @@
         f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0&playsinline=1&autoplay=1&enablejsapi=1&start=' + s + '&origin=' + encodeURIComponent(location.origin);
         $('puerta').remove();
         $('marco').appendChild(f);
-        $('barra').hidden = false;
+        $('barra').hidden = grab;
+        if (grab) setTimeout(mostrarCta, dura);
         f.addEventListener('load', function(){
           var listen = function(){ try { f.contentWindow.postMessage(JSON.stringify({event:'listening', id:1, channel:'widget'}), '*'); } catch(e) {} };
           listen(); setTimeout(listen, 1500); setTimeout(listen, 4000);
-          setTimeout(alVivo, 2500);
+          if (!grab) setTimeout(alVivo, 2500);
         });
         avisarEntrada();
       });
@@ -236,9 +248,11 @@
         if (d.info.playerState === 0) mostrarCta(); // terminó
       });
       // Respaldo por reloj: la invitación aparece en el segundo ctaSeg o, si no hay, al terminar (no interrumpe el silencio del final)
-      var faltaCta = (inicio + (umbral ? umbral * 1000 : dura)) - Date.now();
-      setTimeout(mostrarCta, Math.max(0, faltaCta));
-      setTimeout(function(){ location.reload(); }, Math.max(0, fin - Date.now()) + 5000);
+      if (!grab){
+        var faltaCta = (inicio + (umbral ? umbral * 1000 : dura)) - Date.now();
+        setTimeout(mostrarCta, Math.max(0, faltaCta));
+        setTimeout(function(){ location.reload(); }, Math.max(0, fin - Date.now()) + 5000);
+      }
     }
   })();
   </script>

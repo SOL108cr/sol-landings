@@ -81,7 +81,33 @@
     if (enfocar) { try { g.focus(); g.scrollIntoView({ block: 'start' }); } catch (e) {} }
   }
 
-  if (Date.now() > FIN_EVENTO) {
+  var GRAB_HASTA = Date.parse(C.grabacionHasta || '') || 0;
+  var GRAB = Date.now() > FIN_EVENTO && Date.now() < GRAB_HASTA;
+  if (GRAB) {
+    var q = function (sel) { return document.querySelector(sel); };
+    var set = function (el, html) { if (el) el.innerHTML = html; };
+    var HASTA = 'hasta el martes 1 a las 20:00 de Chile';
+    set(q('#inicio .eyebrow'), 'Grabación abierta · lunes 30 de noviembre');
+    set($('hero-t'), 'Tu mente repite algo todo el día. <em>Hoy, elige tú qué repetir.</em>');
+    set(q('#inicio .bajada'), 'Cada lunes nos sentamos con Satya en el Satsang de Portal Origen: una enseñanza, un mantra que cantamos juntos y silencio. El de este lunes queda abierto como grabación ' + HASTA + ', también para quien todavía no es parte de la comunidad. Déjanos tu nombre y tu correo y entras a verla.');
+    set(q('#inicio .facts'), '<span><b>Cuándo:</b> cuando quieras, ' + HASTA + '</span><span><b>Cuánto dura:</b> unos 52 minutos</span><span><b>Dónde:</b> una sala en esta página, desde tu teléfono o tu computador. Sin Zoom</span>');
+    set(q('#hero-cta a'), 'Quiero verla'); set($('nav-join'), 'Quiero verla'); set($('b'), 'Quiero verla');
+    set($('insc-t'), 'Entra a la grabación <em>en dos datos.</em>');
+    set(q('#insc-t + .lead'), 'Te abrimos la sala al instante y te dejamos el enlace por correo.');
+    set(q('#bloque-form .j-legal'), 'Usamos tu correo para mandarte el enlace de la grabación. Después podemos escribirte sobre lo que viene en School of Love, y te sales con un clic cuando quieras. <a href="/privacidad">Privacidad</a>');
+    set(q('#gracias h2'), '<span id="g-nombre">Listo</span>, <em>ya puedes entrar.</em>');
+    set(q('#gracias h2 + p'), 'La grabación está abierta ' + HASTA + '. Entra cuando tengas una hora tranquila y ponle play desde el inicio.');
+    var cal = q('.j-cal'); if (cal) cal.hidden = true;
+    var hora = $('hora'); if (hora) hora.hidden = true;
+    document.querySelectorAll('.faq-list details').forEach(function (d) {
+      var t = (d.querySelector('summary') || {}).textContent || '', p = d.querySelector('div p');
+      if (!p) return;
+      if (/grabado/.test(t)) p.textContent = 'Sí, esta vez sí: la grabación queda abierta ' + HASTA + '. Después, el Satsang sigue cada lunes en vivo dentro de Portal Origen.';
+      if (/costo/.test(t)) p.textContent = 'No. Es para que pruebes con calma, antes de decidir nada.';
+      if (/escribir/.test(t)) p.textContent = 'Te mandamos el enlace por correo. Después podemos contarte lo que viene. Te sales con un clic cuando quieras.';
+    });
+  }
+  if (Date.now() > FIN_EVENTO && !GRAB) {
     $('bloque-form').hidden = true; $('paso').hidden = false;
     $('hero-cta').hidden = true; $('nav-join').hidden = true;
     return;
