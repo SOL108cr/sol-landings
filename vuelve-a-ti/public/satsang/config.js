@@ -12,5 +12,6 @@ window.SATSANG = {
   grabacionHasta: '2026-12-01T23:00:00Z', // mar 1-dic 20:00 de Chile: la grabación abierta (excepción pedida por Satya el lun 30, 21:20)
   mantraCierra: '2026-12-05T13:00:00Z',// sáb 5-dic 10:00 de Chile: cierre real de MAN·TRA
   formInscritos: '205562916022257021', // grupo «Satsang abierto · lun 30-nov · inscritos»
+  despues: 'https://satsang.schooloflove.cl/?utm_source=vuelveati&utm_medium=redirect&utm_campaign=satsang_abierto', // a dónde va /satsang cuando ya terminó
   formSala: ''                         // opcional: formulario «entró a la sala»
 };

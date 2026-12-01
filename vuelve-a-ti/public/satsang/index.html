@@ -25,6 +25,14 @@
   <link rel="stylesheet" href="/mantra/styles.css">
   <link rel="stylesheet" href="/satsang/satsang.css">
   <script src="/satsang/config.js"></script>
+  <script>
+    // Terminada la retransmisión (o la grabación, si hubo excepción), la inscripción ya no sirve: se va a la página del Satsang de Portal Origen.
+    (function () {
+      var C = window.SATSANG || {};
+      var fin = Date.parse(C.grabacionHasta || '') || (Date.parse(C.inicio) + ((C.duracionSeg > 0 ? C.duracionSeg : 4500) * 1000));
+      if (fin && Date.now() > fin) location.replace(C.despues || 'https://satsang.schooloflove.cl/?utm_source=vuelveati&utm_medium=redirect&utm_campaign=satsang_abierto');
+    })();
+  </script>
   <script src="/satsang/app.js" defer></script>
 </head>
 <body>
