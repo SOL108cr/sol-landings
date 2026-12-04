@@ -50,3 +50,7 @@
 
 /satsang*
   X-Robots-Tag: noindex, nofollow
+
+# Landing del solsticio 21-dic: no indexar
+/solsticio*
+  X-Robots-Tag: noindex, nofollow

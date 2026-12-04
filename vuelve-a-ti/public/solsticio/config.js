@@ -9,7 +9,7 @@ window.SATSANG = {
   duracionSeg: 4500,                       // duración prevista: 75 min
   retransmision: '2026-12-22T18:00:00Z',   // mar 22 15:00 de Chile = 19:00 Madrid
   grabacionHasta: '2026-12-24T00:00:00Z',  // mié 23 21:00 de Chile
-  formInscritos: '',                       // PENDIENTE: id del formulario de MailerLite
+  formInscritos: '205945912042719222',     // formulario de MailerLite (doble confirmación)
   grupoWhatsApp: '',                       // PENDIENTE: enlace de invitación al grupo de avisos
   despues: 'https://satsang.schooloflove.cl/?utm_source=vuelveati&utm_medium=redirect&utm_campaign=solsticio'
 };
