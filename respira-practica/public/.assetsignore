@@ -1,0 +1,3 @@
+# El master RC4 pesa ~75 MB; Cloudflare Pages admite 25 MiB por asset.
+# El preview local lo sirve desde el disco externo, pero nunca debe entrar al deploy.
+media/*.mp4

@@ -1,0 +1,14 @@
+name = "volver-a-casa"
+main = "worker.mjs"
+compatibility_date = "2026-07-22"
+account_id = "217bc3420af5e0d4007dc2336df35db2"
+workers_dev = true
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[[services]]
+binding = "LEAD_PROXY"
+service = "respira-lead-proxy"

@@ -89,6 +89,56 @@ jobs:
           wranglerVersion: "4.138.0"
           command: deploy
 
+  deploy-respira-lead-proxy:
+    name: 🫁 RESPIRA · proxy MailerLite (Worker)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 217bc3420af5e0d4007dc2336df35db2
+          workingDirectory: respira-lead-proxy
+          wranglerVersion: "4.138.0"
+          command: deploy
+
+  deploy-respira-practica:
+    name: 🫁 RESPIRA · practica.schooloflove.cl (Worker)
+    needs: deploy-respira-lead-proxy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 217bc3420af5e0d4007dc2336df35db2
+          workingDirectory: respira-practica
+          wranglerVersion: "4.138.0"
+          command: deploy
+
+  deploy-volver-a-casa:
+    name: 🤲 Divine Touch · clase abierta volveracasa (Worker)
+    needs: deploy-respira-lead-proxy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 217bc3420af5e0d4007dc2336df35db2
+          workingDirectory: volver-a-casa
+          wranglerVersion: "4.138.0"
+          command: deploy
+
 # ── AGREGAR NUEVOS PROYECTOS AQUÍ ──────────────────────────────────────────
 #
 # Para un nuevo Cloudflare PAGES:
