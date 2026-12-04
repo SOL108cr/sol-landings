@@ -1,0 +1,49 @@
+name = "respira-tu-origen-staging"
+main = "./src/index.js"
+compatibility_date = "2026-05-07"
+workers_dev = false
+routes = [
+  { pattern = "respira-staging.schooloflove.cl", custom_domain = true },
+  { pattern = "practica.schooloflove.cl", custom_domain = true }
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+RESPIRA_RELEASE = "true"
+RESPIRA_EVERGREEN_RELEASE = "true"
+RESPIRA_LIVE_REVIEW_RELEASE = "true"
+RESPIRA_EVERGREEN_GROUP_ID = "205934734365164725"
+RESPIRA_ALLOWED_ORIGINS = "https://practica.schooloflove.cl"
+RESPIRA_PRODUCTION_HOSTNAME = "practica.schooloflove.cl"
+RESPIRA_STAGING_HOSTNAME = "respira-staging.schooloflove.cl"
+TURNSTILE_SITE_KEY = "0x4AAAAAAElNsrwXqKkfoZ5s"
+TURNSTILE_EXPECTED_HOSTNAME = "practica.schooloflove.cl"
+TURNSTILE_EXPECTED_ACTION = "respira_submit"
+RESPIRA_STAGING_OPTIN_EMAIL_SHA256 = ""
+
+[[r2_buckets]]
+binding = "RESPIRA_MEDIA"
+bucket_name = "respira-media-staging"
+
+[[durable_objects.bindings]]
+name = "RESPIRA_IDEMPOTENCY"
+class_name = "RespiraIdempotency"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RespiraIdempotency"]
+
+[[ratelimits]]
+name = "RESPIRA_RATE_LIMITER"
+namespace_id = "2026090201"
+
+[ratelimits.simple]
+limit = 5
+period = 60
+
+[[services]]
+binding = "RESPIRA_MAILERLITE_GATEWAY"
+service = "respira-lead-proxy"

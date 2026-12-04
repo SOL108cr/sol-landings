@@ -11,6 +11,9 @@ Cada carpeta = un proyecto. Cada `git push` despliega todo automáticamente.
 | `rda-acceso-anticipado/` | [rda-acceso-anticipado.pages.dev](https://rda-acceso-anticipado.pages.dev) | CF Pages | Pre-registro Respiración del Alma |
 | `comunicacion-celestial/` | [comunicacion-celestial.pages.dev](https://comunicacion-celestial.pages.dev) | CF Pages | Taller Comunicación Celestial |
 | `meditacion-luz-cristica/` | [meditacion-luz-cristica.theaugmentedleader.workers.dev](https://meditacion-luz-cristica.theaugmentedleader.workers.dev) | CF Worker | Meditación de Luz Crística |
+| `respira-lead-proxy/` | (interno, service binding) | CF Worker | Proxy MailerLite de RESPIRA v2 y de la clase DT v2 |
+| `respira-practica/` | [practica.schooloflove.cl](https://practica.schooloflove.cl) | CF Worker | Regalo RESPIRA (primer enlace de la bio) |
+| `volver-a-casa/` | [volveracasa.schooloflove.cl](https://volveracasa.schooloflove.cl) | CF Worker | Clase abierta de Divine Touch |
 
 ## Flujo de trabajo
 
