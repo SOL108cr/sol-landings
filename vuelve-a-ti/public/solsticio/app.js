@@ -31,7 +31,7 @@
     + '&location=' + encodeURIComponent('https://vuelveati.schooloflove.cl/solsticio');
 
   var gw = $('ir-grupo');
-  if (gw) { if (C.grupoWhatsApp) { gw.href = C.grupoWhatsApp; gw.hidden = false; } else { gw.hidden = true; } }
+  if (gw) { if (C.grupoWhatsApp) { gw.href = C.grupoWhatsApp; gw.hidden = false; } else { gw.hidden = true; if (gw.parentNode) gw.parentNode.hidden = true; } }
 
   try {
     var txt = new Intl.DateTimeFormat('es', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hour12: false, timeZoneName: 'short' }).format(new Date(INICIO));

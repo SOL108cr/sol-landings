@@ -88,3 +88,4 @@
 .j-okmsg[hidden]{display:none}
 .j-soft .btn{margin-top:8px}
 @media(min-width:560px){.j-soft .btn{width:auto}}
+[hidden]{display:none!important}
