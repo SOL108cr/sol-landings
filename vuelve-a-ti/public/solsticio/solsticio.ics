@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//School of Love//Solsticio 2026//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:solsticio-2026-12-21@schooloflove.cl
+DTSTAMP:20261210T150000Z
+DTSTART:20261222T000000Z
+DTEND:20261222T011500Z
+SUMMARY:Solsticio en vivo con Satya · School of Love
+DESCRIPTION:El enlace para entrar en vivo te llega por correo ese día. Un lugar tranquilo y\, si puedes\, audífonos o auriculares. Más información: https://vuelveati.schooloflove.cl/solsticio
+URL:https://vuelveati.schooloflove.cl/solsticio
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:En 30 minutos empieza el solsticio con Satya
+END:VALARM
+END:VEVENT
+END:VCALENDAR

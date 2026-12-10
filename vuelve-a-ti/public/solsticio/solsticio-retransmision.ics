@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//School of Love//Solsticio 2026//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:solsticio-2026-12-22-retransmision@schooloflove.cl
+DTSTAMP:20261210T150000Z
+DTSTART:20261222T180000Z
+DTEND:20261222T191500Z
+SUMMARY:Solsticio con Satya · retransmisión · School of Love
+DESCRIPTION:El enlace para ver la retransmisión te llega por correo. Un lugar tranquilo y\, si puedes\, audífonos o auriculares. Más información: https://vuelveati.schooloflove.cl/solsticio
+URL:https://vuelveati.schooloflove.cl/solsticio
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:En 30 minutos empieza la retransmisión del solsticio
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -9,6 +9,8 @@
   var CLAVE = (C.clave || 'solsticio') + '-registro';
   var INICIO = Date.parse(C.inicio);
   var INSTANTE = Date.parse(C.instante || '');
+  var RETRA = Date.parse(C.retransmision || '');
+  var EUROPA = false; // se decide más abajo, por la zona horaria del dispositivo
   var DURA = (C.duracionSeg > 0 ? C.duracionSeg : 75 * 60) * 1000;
   var FIN_EVENTO = INICIO + DURA;
   var QUIETO = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -29,14 +31,26 @@
 
   /* ---- Calendario, grupo y compartir ---- */
   function fmtUTC(ms) { return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
-  $('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-    + '&text=' + encodeURIComponent('Solsticio en vivo con Satya · School of Love')
-    + '&dates=' + fmtUTC(INICIO) + '/' + fmtUTC(FIN_EVENTO)
-    + '&details=' + encodeURIComponent('Más información: ' + PAGINA + '\nEl enlace para entrar en vivo te llega por correo ese día. Un lugar tranquilo y, si puedes, audífonos.')
-    + '&location=' + encodeURIComponent(PAGINA);
+  function calendario() {
+    // En Europa se agenda la retransmisión. En iPhone, iPad y Mac se entrega un archivo .ics; en el resto, Google Calendar.
+    var desde = EUROPA ? RETRA : INICIO;
+    var ua = navigator.userAgent || '';
+    var apple = /iPhone|iPad|iPod|Macintosh/.test(ua);
+    var dentroDeApp = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Line\//.test(ua); // navegadores internos: no abren archivos .ics
+    if (apple && !dentroDeApp && !C.vistaPrevia) { $('gcal').href = '/solsticio/' + (EUROPA ? 'solsticio-retransmision.ics' : 'solsticio.ics'); $('gcal').removeAttribute('target'); return; }
+    $('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent(EUROPA ? 'Solsticio con Satya · retransmisión · School of Love' : 'Solsticio en vivo con Satya · School of Love')
+      + '&dates=' + fmtUTC(desde) + '/' + fmtUTC(desde + DURA)
+      + '&details=' + encodeURIComponent('Más información: ' + PAGINA + '\nEl enlace para entrar te llega por correo. Un lugar tranquilo y, si puedes, audífonos o auriculares.')
+      + '&location=' + encodeURIComponent(PAGINA);
+  }
 
   var gw = $('ir-grupo');
-  if (gw) { if (C.grupoWhatsApp) { gw.href = C.grupoWhatsApp; gw.hidden = false; } else { gw.hidden = true; if (gw.parentNode) gw.parentNode.hidden = true; } }
+  if (gw) {
+    if (C.grupoWhatsApp) { gw.href = C.grupoWhatsApp; gw.hidden = false; }
+    else if (C.vistaPrevia) { gw.href = '#gracias'; gw.removeAttribute('target'); gw.hidden = false; } // vista previa: se ve el botón, sin enlace real
+    else { gw.hidden = true; if (gw.parentNode) gw.parentNode.hidden = true; }
+  }
 
   var comp = $('compartir');
   if (comp) {
@@ -55,9 +69,8 @@
     var hm = hora(INICIO, { hour: '2-digit', minute: '2-digit', hour12: false });
     var dia = hora(INICIO, { weekday: 'long', day: 'numeric' });
     var esChile = hora(INICIO, { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Santiago' }) === hm;
-    var RETRA = Date.parse(C.retransmision || '');
-    var europa = /^(Europe|Atlantic\/(Canary|Madeira)|Africa\/Ceuta)/.test(tz) && RETRA;
-    if (europa) {
+    EUROPA = /^(Europe|Atlantic\/(Canary|Madeira)|Africa\/Ceuta)/.test(tz) && !!RETRA;
+    if (EUROPA) {
       // En Europa el vivo cae de madrugada: la hora que importa es la de la retransmisión.
       var hr = hora(RETRA, { hour: '2-digit', minute: '2-digit', hour12: false });
       var dr = hora(RETRA, { weekday: 'long', day: 'numeric' });
@@ -65,6 +78,7 @@
       $('tuhora-n').textContent = hr;
       $('tuhora').textContent = dr + ' de diciembre' + (ciudad ? ', hora de ' + ciudad : '') + '. En vivo es a las ' + hm + ' de la madrugada.';
       $('tuhora-hero').textContent = ' · en Europa, retransmisión el ' + dr + ' a las ' + hr;
+      var ge = $('g-enlace'); if (ge) ge.textContent = 'El enlace para ver la retransmisión te llega por correo.';
     } else {
       $('tuhora-n').textContent = hm;
       $('tuhora').textContent = dia + ' de diciembre' + (ciudad ? ', hora de ' + ciudad : '');
@@ -77,18 +91,17 @@
       if (hi !== '17:50' && hi !== '21:50') $('tuinstante').textContent = ' · ' + hi + ' en tu hora';
     }
   } catch (e) {}
+  calendario();
 
-  /* ---- Cuenta hasta el instante del solsticio ---- */
+  /* ---- Cuenta hasta el encuentro (en Europa, hasta la retransmisión) ---- */
   (function () {
     var caja = $('cuenta');
-    if (!caja || !INSTANTE) return;
+    var META = EUROPA ? RETRA : INICIO;
+    if (!caja || !META) return;
+    if (EUROPA) $('cuenta-t').textContent = 'Tu retransmisión empieza en';
     function pinta() {
-      var falta = INSTANTE - Date.now();
-      if (falta <= 0) {
-        if (Date.now() < FIN_EVENTO) { $('cuenta-t').textContent = 'El sol ya se detuvo. Nos vemos a las 21:00 de Chile'; caja.querySelector('.cuenta-n').hidden = true; caja.hidden = false; }
-        else caja.hidden = true;
-        return false;
-      }
+      var falta = META - Date.now();
+      if (falta <= 0) { caja.hidden = true; return false; }
       var s = Math.floor(falta / 1000);
       $('cd-d').textContent = dos(Math.floor(s / 86400));
       $('cd-h').textContent = dos(Math.floor(s % 86400 / 3600));
@@ -170,6 +183,7 @@
 
   function mostrarGracias(nombre, enfocar) {
     $('bloque-form').hidden = true;
+    var cab = document.querySelector('.insc .cab'); if (cab) cab.hidden = true; // ya inscrita: sobra el «Inscríbete en dos datos»
     $('g-nombre').textContent = nombre || 'Listo';
     var g = $('gracias'); g.hidden = false;
     var barra = $('fija'); if (barra) barra.hidden = true;
