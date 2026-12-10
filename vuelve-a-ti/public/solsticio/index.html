@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffaf0">
-  <title>La pausa del año · Solsticio en vivo con Satya · School of Love</title>
-  <meta name="description" content="El lunes 21 de diciembre el sol se detiene. Esa noche, una hora en vivo con Satya para detenerte con él. Abierto, con inscripción.">
+  <meta name="theme-color" content="#14275f">
+  <title>Solsticio · La última pausa antes del gran salto · School of Love</title>
+  <meta name="description" content="El lunes 21 de diciembre el sol se detiene. Esa noche, una hora en vivo con Satya para detenerte con él, antes del salto al 2027. Abierto, con inscripción.">
   <meta name="robots" content="noindex,nofollow">
   <link rel="canonical" href="https://vuelveati.schooloflove.cl/solsticio">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="School of Love">
   <meta property="og:locale" content="es_LA">
   <meta property="og:url" content="https://vuelveati.schooloflove.cl/solsticio">
-  <meta property="og:title" content="La pausa del año · Solsticio en vivo con Satya">
-  <meta property="og:description" content="El mundo no se va a detener. El sol, sí. Lunes 21 de diciembre, 21:00 de Chile.">
+  <meta property="og:title" content="Solsticio · La última pausa antes del gran salto">
+  <meta property="og:description" content="Hasta el sol se detiene antes de cambiar de rumbo. Lunes 21 de diciembre, 21:00 de Chile, en vivo con Satya.">
   <meta property="og:image" content="https://vuelveati.schooloflove.cl/solsticio/assets/og-solsticio.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,9 +22,9 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/mantra/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/solsticio/solsticio.css">
+  <script>document.documentElement.className = 'js';</script>
   <script src="/solsticio/config.js"></script>
   <script>
     // Pasada la grabación, la inscripción ya no sirve: se va a la página del Satsang de Portal Origen.
@@ -37,149 +37,319 @@
   <script src="/solsticio/app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#contenido">Ir al contenido</a>
-  <header class="site-header">
-    <span class="wordmark" aria-label="School of Love">SOLSTICIO<span>SCHOOL OF LOVE</span></span>
-    <nav aria-label="Navegación principal">
-      <a class="nav-join" href="#inscripcion" id="nav-join">Quiero mi lugar</a>
-    </nav>
-  </header>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+
+  <!-- Geometría del sol: se dibuja una vez y se usa arriba (cielo) y abajo (reflejo) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="geo-fijo" viewBox="-300 -300 600 600">
+        <g fill="none" stroke="currentColor">
+          <circle r="84" stroke-width="1.3" opacity=".95"/>
+          <circle r="132" stroke-width="1" opacity=".6"/>
+          <circle r="196" stroke-width="1" opacity=".42"/>
+          <circle r="268" stroke-width="1" opacity=".26"/>
+          <g stroke-width=".8" opacity=".3">
+            <line y1="-90" y2="-296"/><line y1="-90" y2="-296" transform="rotate(30)"/><line y1="-90" y2="-296" transform="rotate(60)"/>
+            <line y1="-90" y2="-296" transform="rotate(90)"/><line y1="-90" y2="-296" transform="rotate(120)"/><line y1="-90" y2="-296" transform="rotate(150)"/>
+            <line y1="-90" y2="-296" transform="rotate(180)"/><line y1="-90" y2="-296" transform="rotate(210)"/><line y1="-90" y2="-296" transform="rotate(240)"/>
+            <line y1="-90" y2="-296" transform="rotate(270)"/><line y1="-90" y2="-296" transform="rotate(300)"/><line y1="-90" y2="-296" transform="rotate(330)"/>
+          </g>
+        </g>
+      </symbol>
+      <symbol id="geo-gira" viewBox="-300 -300 600 600">
+        <g fill="none" stroke="currentColor">
+          <circle r="140" stroke-width="9" stroke-dasharray="1.3 10.917" opacity=".7"/>
+          <circle r="145" stroke-width="19" stroke-dasharray="1.9 74.021" opacity=".85"/>
+        </g>
+        <g fill="currentColor">
+          <circle cy="-196" r="3.4"/><circle cy="-196" r="3.4" transform="rotate(30)"/><circle cy="-196" r="3.4" transform="rotate(60)"/>
+          <circle cy="-196" r="3.4" transform="rotate(90)"/><circle cy="-196" r="3.4" transform="rotate(120)"/><circle cy="-196" r="3.4" transform="rotate(150)"/>
+          <circle cy="-196" r="3.4" transform="rotate(180)"/><circle cy="-196" r="3.4" transform="rotate(210)"/><circle cy="-196" r="3.4" transform="rotate(240)"/>
+          <circle cy="-196" r="3.4" transform="rotate(270)"/><circle cy="-196" r="3.4" transform="rotate(300)"/><circle cy="-196" r="3.4" transform="rotate(330)"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
   <main id="contenido">
-    <section class="hero j-hero" id="inicio" aria-labelledby="hero-t">
-      <div class="wrap">
-        <p class="eyebrow gold">Abierto · lunes 21 de diciembre · 21:00 de Chile</p>
-        <h1 id="hero-t">El mundo no se va a detener. <em>El sol, sí.</em></h1>
-        <p class="bajada">El 21 de diciembre es el solsticio: el día en que el sol se detiene. Esa noche nos sentamos en vivo con Satya, una hora, para detenernos con él. Lo llamamos la pausa del año.</p>
-        <div class="cta-row" id="hero-cta">
-          <a class="btn btn-gold" href="#inscripcion">Quiero mi lugar</a>
+    <!-- ============ HERO: el cielo del solsticio ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-t">
+      <div class="cielo">
+        <div class="estrellas" aria-hidden="true"></div>
+        <div class="nube n2" aria-hidden="true"></div>
+        <div class="rayos" aria-hidden="true"></div>
+        <svg class="geo" aria-hidden="true"><use href="#geo-fijo"/></svg>
+        <svg class="geo gira" aria-hidden="true"><use href="#geo-gira"/></svg>
+        <div class="halo" aria-hidden="true"></div>
+        <div class="sol" aria-hidden="true"></div>
+        <div class="nube n1" aria-hidden="true"></div>
+        <div class="nube n3" aria-hidden="true"></div>
+        <div class="motas" aria-hidden="true">
+          <i style="--x:14%;--s:3px;--t:11s;--r:-2s;--dx:14px"></i><i style="--x:24%;--s:2px;--t:14s;--r:-9s;--dx:-10px"></i>
+          <i style="--x:33%;--s:4px;--t:12s;--r:-5s;--dx:8px"></i><i style="--x:41%;--s:2px;--t:9s;--r:-1s;--dx:-6px"></i>
+          <i style="--x:47%;--s:3px;--t:13s;--r:-7s;--dx:10px"></i><i style="--x:53%;--s:2px;--t:10s;--r:-4s;--dx:-12px"></i>
+          <i style="--x:59%;--s:4px;--t:15s;--r:-11s;--dx:6px"></i><i style="--x:66%;--s:2px;--t:11s;--r:-6s;--dx:-8px"></i>
+          <i style="--x:74%;--s:3px;--t:13s;--r:-3s;--dx:12px"></i><i style="--x:83%;--s:2px;--t:12s;--r:-8s;--dx:-14px"></i>
+          <i style="--x:90%;--s:3px;--t:16s;--r:-12s;--dx:6px"></i><i style="--x:6%;--s:2px;--t:15s;--r:-10s;--dx:10px"></i>
         </div>
-        <p class="facts"><span><b>Cuándo:</b> lunes 21 de diciembre, 21:00 de Chile</span><span><b>En tu hora:</b> <span id="tuhora-hero"><a href="#hora" style="color:#f4c378">ver la hora en tu país</a></span></span><span><b>Si no puedes en vivo:</b> retransmisión el martes 22 a las 15:00 de Chile (19:00 en Madrid) y grabación abierta 48 horas</span><span><b>Valor:</b> sin valor de entrada, con inscripción</span></p>
+        <div class="grano" aria-hidden="true"></div>
+
+        <a class="arriba-cta" href="#inscripcion">Quiero mi lugar</a>
+        <div class="marca">
+          <p class="marca-sol">School of Love</p>
+          <p class="marca-nombre">Solsticio</p>
+          <p class="marca-firma">La última pausa antes del gran salto</p>
+          <p class="marca-fecha">21 · DIC · 2026</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <svg class="geo-bajo" aria-hidden="true"><use href="#geo-fijo"/></svg>
+        <div class="reflejo" aria-hidden="true"></div>
+        <h1 id="hero-t">Hasta el sol <em>se detiene</em> antes de cambiar de rumbo.</h1>
+        <p class="bajada">El lunes 21 es el solsticio: por un instante, el sol se detiene. Esa noche nos detenemos con él, en vivo con Satya.</p>
+        <a class="btn" href="#inscripcion"><span class="btn-sol" aria-hidden="true"></span>Quiero mi lugar<svg class="flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="micro"><b>Lunes 21 de diciembre · 21:00 de Chile</b><span id="tuhora-hero"></span><br>Una hora en vivo por Zoom · sin valor de entrada, con inscripción</p>
+
+        <div class="cuenta" id="cuenta" hidden>
+          <p class="cuenta-t" id="cuenta-t">El sol se detiene en</p>
+          <div class="cuenta-n" role="timer" aria-label="Tiempo que falta para el solsticio">
+            <span><b id="cd-d">00</b><i>días</i></span>
+            <span><b id="cd-h">00</b><i>horas</i></span>
+            <span><b id="cd-m">00</b><i>min</i></span>
+            <span><b id="cd-s">00</b><i>seg</i></span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="sol-t">
-      <div class="wrap">
-        <p class="eyebrow">EL SOLSTICIO</p>
-        <h2 id="sol-t">Sol y quietud: <em>eso dice la palabra.</em></h2>
-        <p>Solsticio viene del latín sol y sistere, detenerse. Durante unos días, el punto por donde sale el sol deja de correrse en el horizonte y empieza a volver. El lunes 21 ocurre en el mismo minuto para todo el planeta: a las 17:50 de Chile y a las 21:50 de España. En el sur es el día más largo del año; en el norte, la noche más larga. En la tradición del yoga, los solsticios se viven practicando juntos.</p>
-      </div>
-    </section>
+    <!-- ============ EL SOLSTICIO: dos hemisferios ============ -->
+    <section class="sec idea" aria-labelledby="sol-t">
+      <div class="wrap idea-grid">
+        <div class="idea-txt r">
+          <p class="ceja">El solsticio</p>
+          <h2 id="sol-t">Una noche, dos hemisferios, <em>una sola pausa.</em></h2>
+          <p>Solsticio viene del latín <i>sol</i> y <i>sistere</i>: el sol se detiene. Durante unos días, el punto por donde sale el sol deja de correrse en el horizonte. Después empieza a volver.</p>
+          <p class="cita">Como la pausa entre la inhalación y la exhalación: por un momento, todo queda quieto.</p>
+          <p class="instante">Ocurre en el mismo minuto para todo el planeta: <b>17:50 en Chile · 21:50 en España</b><span id="tuinstante"></span></p>
+        </div>
 
-    <section class="section how" aria-labelledby="pasa-t">
-      <div class="wrap">
-        <p class="eyebrow">QUÉ VAS A VIVIR</p>
-        <h2 id="pasa-t">Cuatro momentos, <em>una pausa.</em></h2>
-        <ol class="how-list">
-          <li><h3>Los días antes, si quieres</h3><p>Del 10 al 20 de diciembre, seis pausas de un minuto en un grupo de WhatsApp de solo avisos. Si un día no puedes, no hay nada que recuperar.</p></li>
-          <li><h3>El instante</h3><p>El lunes 21 a las 17:50 de Chile el sol se detiene. En el grupo de avisos te lo recordamos, para que te detengas un minuto donde estés.</p></li>
-          <li><h3>En vivo con Satya</h3><p>A las 21:00 de Chile, una hora: una enseñanza breve, un mantra que cantamos juntos y silencio. Puedes cantar o solo escuchar.</p></li>
-          <li><h3>Si no llegas</h3><p>La retransmisión es el martes 22 a las 15:00 de Chile (19:00 en Madrid), y la grabación queda abierta 48 horas.</p></li>
-        </ol>
-        <figure class="j-photo">
-          <picture>
-            <source type="image/avif" srcset="/assets/img/poster-v1-640.avif 640w, /assets/img/poster-v1-960.avif 960w" sizes="(min-width:800px) 760px, 100vw">
-            <source type="image/webp" srcset="/assets/img/poster-v1-640.webp 640w, /assets/img/poster-v1-960.webp 960w, /assets/img/poster-v1-1280.webp 1280w" sizes="(min-width:800px) 760px, 100vw">
-            <img src="/assets/img/poster-v1-640.jpg" width="640" height="360" alt="Satya, vestido de blanco, sentado en el suelo guiando una práctica con las manos abiertas" loading="lazy" decoding="async">
-          </picture>
-          <figcaption>Satya guiando una práctica.</figcaption>
+        <figure class="mundo r" aria-label="El mismo instante en los dos hemisferios: en el norte es la noche más larga del año y en el sur el día más largo">
+          <svg viewBox="-200 -200 400 400" role="img" aria-hidden="true">
+            <defs>
+              <clipPath id="c-norte"><rect x="-200" y="-200" width="400" height="200"/></clipPath>
+              <clipPath id="c-sur"><rect x="-200" y="0" width="400" height="200"/></clipPath>
+              <linearGradient id="g-noche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101E52"/><stop offset=".5" stop-color="#2B4585"/></linearGradient>
+              <linearGradient id="g-dia" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#FFE9B0"/><stop offset=".78" stop-color="#FFCE74"/><stop offset="1" stop-color="#F6A955"/></linearGradient>
+              <radialGradient id="g-sol"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#FFF6D6"/><stop offset=".75" stop-color="#FFDE8C"/><stop offset="1" stop-color="#FFC55E" stop-opacity="0"/></radialGradient>
+              <radialGradient id="g-halo"><stop offset="0" stop-color="#FFF3C8" stop-opacity=".95"/><stop offset=".5" stop-color="#FFD98F" stop-opacity=".35"/><stop offset="1" stop-color="#FFD98F" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle r="186" fill="none" stroke="#B9852B" stroke-width="1" opacity=".55"/>
+            <circle r="176" fill="none" stroke="#B9852B" stroke-width="7" stroke-dasharray="1.2 13.86" opacity=".55" class="mundo-gira"/>
+            <circle r="160" fill="url(#g-noche)" clip-path="url(#c-norte)"/>
+            <circle r="160" fill="url(#g-dia)" clip-path="url(#c-sur)"/>
+            <g fill="#fff" class="mundo-estrellas">
+              <circle cx="-96" cy="-70" r="1.6"/><circle cx="-52" cy="-118" r="1.2"/><circle cx="-18" cy="-64" r="1"/><circle cx="62" cy="-134" r="1.6"/>
+              <circle cx="78" cy="-84" r="1.2"/><circle cx="112" cy="-48" r="1.5"/><circle cx="-124" cy="-34" r="1.1"/><circle cx="6" cy="-98" r="1.3"/>
+              <circle cx="58" cy="-38" r="1"/><circle cx="-70" cy="-36" r="1.3"/>
+            </g>
+            <circle r="110" fill="url(#g-halo)" class="mundo-halo"/>
+            <line x1="-198" x2="198" stroke="#FFF6DA" stroke-width="1.6"/>
+            <line x1="-198" x2="198" stroke="#B9852B" stroke-width="1" opacity=".7" transform="translate(0 1.4)"/>
+            <circle r="30" fill="url(#g-sol)"/>
+            <circle r="17" fill="#fff"/>
+            <circle cx="-198" r="3.4" fill="#B9852B"/><circle cx="198" r="3.4" fill="#B9852B"/>
+            <text y="-118" text-anchor="middle" class="mundo-ceja" fill="#FFF3CF">NORTE</text>
+            <text y="-92" text-anchor="middle" class="mundo-t" fill="#FFFDF4">la noche más larga</text>
+            <text y="96" text-anchor="middle" class="mundo-ceja" fill="#7A4A0C">SUR</text>
+            <text y="124" text-anchor="middle" class="mundo-t" fill="#3A2410">el día más largo</text>
+          </svg>
+          <figcaption class="mundo-pie"><span><b>En el norte</b>la luz empieza a volver.</span><span><b>En el sur</b>la luz llega a su punto más alto.</span></figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="section j-for" aria-labelledby="para-t">
+    <!-- ============ QUÉ VAS A VIVIR ============ -->
+    <section class="sec vivir" aria-labelledby="pasa-t">
       <div class="wrap">
-        <p class="eyebrow">PARA QUIÉN ES</p>
+        <div class="cab r">
+          <p class="ceja">Qué vas a vivir</p>
+          <h2 id="pasa-t">Cuatro momentos, <em>una pausa.</em></h2>
+        </div>
+        <div class="vivir-grid">
+          <ol class="pasos">
+            <li class="r"><span class="nodo" aria-hidden="true"></span><p class="paso-c">Los días antes · si quieres</p><h3>Pausas de un minuto</h3><p>Te llegan por WhatsApp, en un grupo de solo avisos. Si un día no puedes, no hay nada que recuperar.</p></li>
+            <li class="r"><span class="nodo" aria-hidden="true"></span><p class="paso-c">Lunes 21 · 17:50 de Chile</p><h3>El instante</h3><p>El sol se detiene. Te avisamos para que te detengas un minuto donde estés.</p></li>
+            <li class="r vivo"><span class="nodo" aria-hidden="true"></span><p class="paso-c">Lunes 21 · 21:00 de Chile</p><h3>En vivo con Satya</h3><p>Una hora: una enseñanza breve, un mantra que cantamos juntos y silencio. Puedes cantar o solo escuchar.</p></li>
+            <li class="r"><span class="nodo" aria-hidden="true"></span><p class="paso-c">Si no llegas</p><h3>Retransmisión y grabación</h3><p>El martes 22 a las 15:00 de Chile (19:00 en Madrid). La grabación queda abierta 48 horas.</p></li>
+          </ol>
+          <div class="fotos r" aria-hidden="true">
+            <svg class="fotos-aro"><use href="#geo-fijo"/></svg>
+            <picture class="foto f1">
+              <source type="image/webp" srcset="/assets/img/casa-v1-480.webp 480w, /assets/img/casa-v1-828.webp 828w" sizes="(min-width:900px) 380px, 70vw">
+              <img src="/assets/img/casa-v1-828.jpg" width="828" height="621" alt="" loading="lazy" decoding="async">
+            </picture>
+            <picture class="foto f2">
+              <source type="image/webp" srcset="/assets/img/cierre-m-v1-480.webp 480w, /assets/img/cierre-m-v1-854.webp 854w" sizes="(min-width:900px) 300px, 52vw">
+              <img src="/assets/img/cierre-m-v1-854.jpg" width="854" height="1068" alt="" loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PARA QUIÉN ============ -->
+    <section class="para" aria-labelledby="para-t">
+      <picture class="para-img">
+        <source type="image/webp" srcset="/solsticio/assets/pausa-760.webp 760w, /solsticio/assets/pausa-1400.webp 1400w" sizes="100vw">
+        <img src="/solsticio/assets/pausa-1400.jpg" width="1400" height="933" alt="Una mujer sentada junto al agua, con los ojos cerrados, a la luz dorada de la tarde" loading="lazy" decoding="async">
+      </picture>
+      <div class="wrap para-txt r">
+        <p class="ceja">Para quién es</p>
         <h2 id="para-t">Para quien llega a diciembre <em>corriendo.</em></h2>
         <p>Si el año se te está cerrando entre pendientes, compras y balances, esta es una hora para parar. No necesitas experiencia ni saber cantar. Solo un lugar tranquilo y, si puedes, audífonos.</p>
-        <p class="j-note">Un mantra es una palabra sagrada que se repite una y otra vez. No hay nada que creer: lo vives.</p>
+        <p class="nota">Un mantra es una palabra sagrada que se repite una y otra vez. No hay nada que creer: lo vives.</p>
       </div>
     </section>
 
-    <section class="section j-times" id="hora" aria-labelledby="hora-t">
-      <div class="wrap">
-        <p class="eyebrow">A QUÉ HORA ES EN TU PAÍS</p>
-        <h2 id="hora-t">El lunes 21, <em>tu hora.</em></h2>
-        <table class="j-table">
-          <caption class="sr-only" style="position:absolute;left:-9999px">Hora del encuentro en vivo por país</caption>
-          <thead><tr><th scope="col">País</th><th scope="col">Hora</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Chile, Argentina, Uruguay y Paraguay</th><td>21:00</td></tr>
-            <tr><th scope="row">Bolivia, Venezuela, Puerto Rico y República Dominicana</th><td>20:00</td></tr>
-            <tr><th scope="row">Colombia, Perú, Ecuador, Panamá, Miami y Nueva York</th><td>19:00</td></tr>
-            <tr><th scope="row">México y Centroamérica</th><td>18:00</td></tr>
-            <tr><th scope="row">California</th><td>16:00</td></tr>
-          </tbody>
-        </table>
-        <p class="j-tuhora" id="tuhora" aria-live="polite"></p>
-        <p class="j-europa"><strong>Estás en Europa?</strong> En vivo es la 1 de la madrugada. Para ti es la retransmisión del martes 22 a las 19:00 de Madrid, y la grabación queda abierta 48 horas.</p>
+    <!-- ============ QUIÉN GUÍA ============ -->
+    <section class="sec guia" aria-labelledby="guia-t">
+      <div class="wrap guia-grid">
+        <figure class="arco r">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/satya-v1-480.webp 480w, /assets/img/satya-v1-828.webp 828w" sizes="(min-width:900px) 360px, 72vw">
+            <img src="/assets/img/satya-v1-828.jpg" width="828" height="1240" alt="Satya, vestido de blanco, de pie en un sendero entre árboles" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <div class="guia-txt r">
+          <p class="ceja">Quién guía</p>
+          <h2 id="guia-t">Satya Singh</h2>
+          <p>Maestro certificado de Kundalini Yoga y Hatha Yoga, y cofundador de School of Love junto a Navkiran. Cada lunes guía el Satsang de Portal Origen, la comunidad de práctica de la escuela.</p>
+          <p>El del lunes 21 lo abrimos, para que puedas vivirlo aunque todavía no seas parte.</p>
+          <ul class="sellos">
+            <li><b>Cada lunes</b>Satsang en vivo en Portal Origen</li>
+            <li><b>267 mil personas</b>siguen a School of Love en Instagram</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="section j-form" id="inscripcion" aria-labelledby="insc-t">
+    <!-- ============ TU HORA ============ -->
+    <section class="sec hora" id="hora" aria-labelledby="hora-t">
       <div class="wrap">
-        <p class="eyebrow">TU LUGAR</p>
-        <h2 id="insc-t">Inscríbete <em>en dos datos.</em></h2>
-        <p class="lead">Te llega todo por correo: tu entrada, el recordatorio del día y la grabación.</p>
+        <div class="cab r">
+          <p class="ceja">A qué hora es en tu país</p>
+          <h2 id="hora-t">El lunes 21, <em>tu hora.</em></h2>
+        </div>
+        <div class="hora-grid">
+          <div class="tuhora r" id="tuhora-caja">
+            <p class="tuhora-c">En tu dispositivo</p>
+            <p class="tuhora-n" id="tuhora-n">21:00</p>
+            <p class="tuhora-d" id="tuhora" aria-live="polite">lunes 21 de diciembre, hora de Chile</p>
+          </div>
+          <table class="paises r">
+            <caption class="sr">Hora del encuentro en vivo por país</caption>
+            <thead class="sr"><tr><th scope="col">País</th><th scope="col">Hora</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Chile, Argentina, Uruguay y Paraguay</th><td>21:00</td></tr>
+              <tr><th scope="row">Bolivia, Venezuela, Puerto Rico y República Dominicana</th><td>20:00</td></tr>
+              <tr><th scope="row">Colombia, Perú, Ecuador, Panamá, Miami y Nueva York</th><td>19:00</td></tr>
+              <tr><th scope="row">México y Centroamérica</th><td>18:00</td></tr>
+              <tr><th scope="row">California</th><td>16:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="europa r"><span class="luna" aria-hidden="true"></span><span><strong>Estás en Europa?</strong> En vivo es la 1 de la madrugada. Para ti es la retransmisión del martes 22 a las 19:00 de Madrid, y la grabación queda abierta 48 horas.</span></p>
+      </div>
+    </section>
 
-        <div class="j-live" id="bloque-form">
-          <form class="j-card" id="f" novalidate>
-            <div class="j-field">
+    <!-- ============ INSCRIPCIÓN ============ -->
+    <section class="sec insc" id="inscripcion" aria-labelledby="insc-t">
+      <svg class="insc-aro" aria-hidden="true"><use href="#geo-fijo"/></svg>
+      <div class="wrap insc-wrap">
+        <div class="cab r">
+          <p class="ceja">Tu lugar</p>
+          <h2 id="insc-t">Inscríbete <em>en dos datos.</em></h2>
+          <p class="lead">Te llega todo por correo: tu entrada, el recordatorio del día y la grabación.</p>
+        </div>
+
+        <div class="vivo" id="bloque-form">
+          <form class="tarjeta r" id="f" novalidate>
+            <div class="campo">
               <label for="n">Tu nombre</label>
               <input type="text" id="n" name="nombre" autocomplete="given-name" autocapitalize="words" required aria-describedby="e-n">
-              <p class="j-err" id="e-n" hidden></p>
+              <p class="err" id="e-n" hidden></p>
             </div>
-            <div class="j-field">
+            <div class="campo">
               <label for="e">Tu correo</label>
               <input type="email" id="e" name="correo" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required aria-describedby="e-e">
-              <p class="j-err" id="e-e" hidden></p>
+              <p class="err" id="e-e" hidden></p>
             </div>
-            <div class="j-trap" aria-hidden="true"><label for="web">No llenar</label><input type="text" id="web" name="web" tabindex="-1" autocomplete="off"></div>
-            <button class="btn j-submit" type="submit" id="b">Quiero mi lugar</button>
-            <p class="j-status" id="status" role="alert" hidden></p>
-            <p class="j-legal">Usamos tu correo para mandarte tu entrada, el recordatorio y la grabación. Después podemos escribirte sobre lo que viene en School of Love, y te sales con un clic cuando quieras. <a href="/privacidad">Privacidad</a></p>
-            <noscript><p class="j-status">Para inscribirte necesitas activar JavaScript. Si no puedes, escríbenos por <a href="https://wa.me/56983108065?text=Quiero%20mi%20lugar%20para%20el%20solsticio">WhatsApp</a>.</p></noscript>
+            <div class="trampa" aria-hidden="true"><label for="web">No llenar</label><input type="text" id="web" name="web" tabindex="-1" autocomplete="off"></div>
+            <button class="btn btn-ancho" type="submit" id="b"><span class="btn-sol" aria-hidden="true"></span>Quiero mi lugar</button>
+            <p class="estado" id="status" role="alert" hidden></p>
+            <p class="legal">Usamos tu correo para mandarte tu entrada, el recordatorio y la grabación. Después podemos escribirte sobre lo que viene en School of Love, y te sales con un clic cuando quieras. <a href="/privacidad">Privacidad</a></p>
+            <noscript><p class="estado">Para inscribirte necesitas activar JavaScript. Si no puedes, escríbenos por <a href="https://wa.me/56983108065?text=Quiero%20mi%20lugar%20para%20el%20solsticio">WhatsApp</a>.</p></noscript>
           </form>
-          <p class="j-legal" style="margin-top:16px"><strong>Ya eres parte de Portal Origen?</strong> No necesitas inscribirte: entras desde el <a href="https://www.skool.com/portal-origen-5852/calendar" rel="noopener">calendario de la comunidad</a>.</p>
+          <p class="miembro r"><strong>Ya eres parte de Portal Origen?</strong> No necesitas inscribirte: entras desde el <a href="https://www.skool.com/portal-origen-5852/calendar" rel="noopener">calendario de la comunidad</a>.</p>
         </div>
 
-        <div class="j-thanks" id="gracias" tabindex="-1" hidden>
-          <p class="eyebrow gold">TU LUGAR</p>
+        <div class="tarjeta gracias" id="gracias" tabindex="-1" hidden>
+          <p class="ceja">Tu lugar</p>
           <h2><span id="g-nombre">Listo</span>, <em>nos vemos el 21.</em></h2>
           <p>Te mandamos un correo para confirmar tu lugar: ábrelo y toca el botón. Si no lo ves en unos minutos, revisa Promociones o spam.</p>
-          <p>Si quieres acompañar los días antes, entra al grupo de avisos: seis pausas de un minuto, del 10 al 20 de diciembre. Solo escribimos nosotros y puedes salir cuando quieras.</p>
-          <div class="j-zoom">
-            <a class="btn btn-gold" id="ir-grupo" href="#" target="_blank" rel="noopener" hidden>Entrar al grupo de avisos</a>
+          <div class="fila" id="fila-grupo">
+            <p>Si quieres acompañar los días antes, entra al grupo de avisos. Solo escribimos nosotros y puedes salir cuando quieras.</p>
+            <a class="btn" id="ir-grupo" href="#" target="_blank" rel="noopener" hidden>Entrar al grupo de avisos</a>
           </div>
-          <div class="j-cal">
-            <a class="btn btn-ghost" id="gcal" href="#" target="_blank" rel="noopener">Agregar a mi calendario</a>
+          <div class="acciones">
+            <a class="btn btn-claro" id="gcal" href="#" target="_blank" rel="noopener">Agregar a mi calendario</a>
+            <a class="btn btn-claro" id="compartir" href="#" target="_blank" rel="noopener">Invitar a alguien por WhatsApp</a>
           </div>
-          <div class="j-soft">
-            <p>El enlace para entrar en vivo llega por correo el mismo 21.</p>
-          </div>
+          <p class="suave">El enlace para entrar en vivo llega por correo el mismo 21.</p>
         </div>
       </div>
     </section>
 
-    <section class="section faq j-faq" aria-labelledby="faq-t">
-      <div class="wrap">
-        <p class="eyebrow">ANTES DE INSCRIBIRTE</p>
-        <h2 id="faq-t">Quizás te estés <em>preguntando…</em></h2>
-        <div class="faq-list">
+    <!-- ============ PREGUNTAS ============ -->
+    <section class="sec faq" aria-labelledby="faq-t">
+      <div class="wrap faq-wrap">
+        <div class="cab r">
+          <p class="ceja">Antes de inscribirte</p>
+          <h2 id="faq-t">Quizás te estés <em>preguntando…</em></h2>
+        </div>
+        <div class="faq-lista r">
           <details><summary>Tiene costo?</summary><div><p>No tiene valor de entrada. Solo te pedimos inscribirte para mandarte la entrada.</p></div></details>
           <details><summary>Qué necesito?</summary><div><p>Un lugar tranquilo, la espalda recta y, si puedes, audífonos. Entras desde el teléfono o el computador.</p></div></details>
           <details><summary>Y si no puedo a esa hora?</summary><div><p>La retransmisión es el martes 22 a las 15:00 de Chile (19:00 en Madrid), y la grabación queda abierta 48 horas para quienes se inscribieron.</p></div></details>
-          <details><summary>Qué es el grupo de avisos?</summary><div><p>Un grupo de WhatsApp donde solo escribimos nosotros: seis pausas de un minuto del 10 al 20 de diciembre y el aviso del instante del solsticio. Es opcional y puedes salir cuando quieras.</p></div></details>
+          <details><summary>Qué es el grupo de avisos?</summary><div><p>Un grupo de WhatsApp donde solo escribimos nosotros: pausas de un minuto los días antes y el aviso del instante del solsticio. Es opcional y puedes salir cuando quieras.</p></div></details>
           <details><summary>Soy parte de Portal Origen. Me inscribo?</summary><div><p>No hace falta. Ese lunes, el Satsang es este: entras desde el calendario de la comunidad.</p></div></details>
           <details><summary>Qué pasa después?</summary><div><p>Nada que tengas que decidir esa noche. Si te hace sentido seguir, cada lunes nos juntamos en el Satsang de Portal Origen.</p></div></details>
         </div>
       </div>
     </section>
+
+    <!-- ============ CIERRE ============ -->
+    <section class="cierre" aria-labelledby="cierre-t">
+      <div class="cierre-cielo" aria-hidden="true"><div class="estrellas"></div><div class="halo"></div><div class="sol"></div></div>
+      <div class="wrap cierre-txt">
+        <h2 id="cierre-t">El 21, el sol se detiene. <em>Detente con él.</em></h2>
+        <p class="cierre-micro">Lunes 21 de diciembre · 21:00 de Chile · en vivo con Satya</p>
+        <a class="btn btn-oro" href="#inscripcion">Quiero mi lugar</a>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer">
+
+  <footer class="pie">
     <div class="wrap">
       <p>School of Love · Satya Singh · Portal Origen</p>
       <p><a href="/privacidad">Privacidad</a></p>
     </div>
   </footer>
+
+  <div class="fija fuera" id="fija">
+    <p><b>Lun 21 dic</b> · 21:00 de Chile</p>
+    <a class="btn" href="#inscripcion">Quiero mi lugar</a>
+  </div>
 </body>
 </html>

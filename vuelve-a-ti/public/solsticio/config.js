@@ -4,6 +4,7 @@ window.SATSANG = {
   fecha: 'lunes 21 de diciembre',
   fechaCorta: 'lun 21-dic',
   clave: 'solsticio-2026-12-21',
+  instante: '2026-12-21T20:50:00Z',        // el solsticio: 17:50 de Chile, 21:50 de España
   inicio: '2026-12-22T00:00:00Z',          // 21:00 de Chile (UTC-3)
   abreSala: '2026-12-21T23:50:00Z',        // 20:50 de Chile
   duracionSeg: 4500,                       // duración prevista: 75 min
