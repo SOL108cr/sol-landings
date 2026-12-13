@@ -12,7 +12,7 @@ window.SATSANG = {
   grabacionHasta: '2026-12-24T00:00:00Z',  // mié 23 21:00 de Chile
   formInscritos: '205945912042719222',     // formulario de MailerLite (doble confirmación)
   grupoWhatsApp: 'https://chat.whatsapp.com/KXnWn2tNNPdKiQvT0Jj8Vn', // grupo existente; desde el 13-dic solo los administradores envían
-  grupoNombre: 'Vuelve a ti · Camino al 11:11',                      // nombre que hoy muestra WhatsApp; cambiarlo o vaciarlo cuando Satya lo renombre
+  grupoNombre: 'Vuelve a ti · School of Love',                      // nombre del grupo en WhatsApp desde el 13-dic (antes «Vuelve a ti · Camino al 11:11»)
   salaUrl: '',                             // PENDIENTE: enlace para entrar a la sala el lunes 21 (mientras esté vacío, la sala dice que llega por correo)
   video: '',                               // PENDIENTE: id de YouTube o URL del reproductor, para la retransmisión y la grabación
   despues: 'https://satsang.schooloflove.cl/?utm_source=vuelveati&utm_medium=redirect&utm_campaign=solsticio'

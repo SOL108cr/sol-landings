@@ -97,7 +97,7 @@
     function $(id) { return document.getElementById(id); }
     if (C.grupoWhatsApp) {
       $('entrar').href = C.grupoWhatsApp; $('entrar').hidden = false;
-      $('nota').textContent = (C.grupoNombre ? 'Hoy el grupo se llama «' + C.grupoNombre + '». ' : '') + 'Como en todo grupo de WhatsApp, los demás integrantes pueden ver tu número.';
+      $('nota').textContent = (C.grupoNombre ? 'El grupo se llama «' + C.grupoNombre + '». ' : '') + 'Como en todo grupo de WhatsApp, los demás integrantes pueden ver tu número.';
       $('nota').hidden = false;
     } else {
       $('p1').textContent = 'El grupo abre muy pronto. Vuelve a este enlace en unos días.';
