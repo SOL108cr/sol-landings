@@ -233,6 +233,7 @@ h3{font:600 clamp(23px,3.6vw,28px)/1.12 var(--serif)}
 .fila .btn{margin-top:14px;width:100%}
 .acciones{display:grid;gap:10px;margin-top:18px}
 .acciones .btn{padding:0 16px;font-size:15.5px;min-height:52px}
+.grupo-nombre{font-size:14.5px;margin-top:8px!important;color:var(--tinta2)}
 .gracias .suave{font-size:14.5px;margin-top:18px;padding-top:14px;border-top:1px solid var(--linea)}
 
 /* Preguntas */
@@ -342,3 +343,18 @@ details div{padding:0 2px 18px;color:var(--tinta2);max-width:38em}
   .js .r{opacity:1;translate:none}
   .motas{display:none}
 }
+
+/* ---------- Sala y página del grupo (mismas piezas del hero) ---------- */
+.pag .panel{padding-bottom:clamp(34px,5vw,56px)}
+.pag .panel h1{font-size:clamp(32px,min(8.2vw,7.6svh),60px)}
+.pag .bajada+.bajada{margin-top:10px}
+.pag .panel .btn{margin-top:22px}
+.pag .enlace{position:relative;margin-top:20px;font-size:15px}
+.pag .enlace a{display:inline-block;padding:11px 6px;font-weight:700;color:var(--noche);text-decoration:underline;text-underline-offset:3px}
+.video{position:relative;margin:24px auto 0;max-width:880px;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--noche);box-shadow:0 44px 70px -42px rgba(27,44,94,.7)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.prep{background:linear-gradient(180deg,var(--crema),var(--arena))}
+.prep .wrap{max-width:720px;text-align:center}
+.prep h2{font-size:clamp(28px,5vw,40px)}
+.prep p{margin-top:14px;color:var(--tinta2)}
+.pag .pie{padding-bottom:34px}

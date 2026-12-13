@@ -47,7 +47,11 @@
 
   var gw = $('ir-grupo');
   if (gw) {
-    if (C.grupoWhatsApp) { gw.href = C.grupoWhatsApp; gw.hidden = false; }
+    if (C.grupoWhatsApp) {
+      gw.href = C.grupoWhatsApp; gw.hidden = false;
+      var gn = $('grupo-nombre');
+      if (gn) { gn.textContent = (C.grupoNombre ? 'Hoy el grupo se llama «' + C.grupoNombre + '». ' : '') + 'Como en todo grupo de WhatsApp, los demás integrantes pueden ver tu número.'; gn.hidden = false; }
+    }
     else if (C.vistaPrevia) { gw.href = '#gracias'; gw.removeAttribute('target'); gw.hidden = false; } // vista previa: se ve el botón, sin enlace real
     else { gw.hidden = true; if (gw.parentNode) gw.parentNode.hidden = true; }
   }

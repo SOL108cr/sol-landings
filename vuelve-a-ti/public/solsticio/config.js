@@ -1,5 +1,5 @@
 // Solsticio en vivo con Satya · configuración de la fecha vigente.
-// Pendientes: formInscritos (id del formulario de MailerLite) y grupoWhatsApp (enlace de invitación al grupo de avisos).
+// Pendientes: salaUrl (enlace de la sala del lunes 21) y video (retransmisión y grabación).
 window.SATSANG = {
   fecha: 'lunes 21 de diciembre',
   fechaCorta: 'lun 21-dic',
@@ -11,7 +11,10 @@ window.SATSANG = {
   retransmision: '2026-12-22T18:00:00Z',   // mar 22 15:00 de Chile = 19:00 Madrid
   grabacionHasta: '2026-12-24T00:00:00Z',  // mié 23 21:00 de Chile
   formInscritos: '205945912042719222',     // formulario de MailerLite (doble confirmación)
-  grupoWhatsApp: '',                       // PENDIENTE: enlace de invitación al grupo de avisos
+  grupoWhatsApp: 'https://chat.whatsapp.com/KXnWn2tNNPdKiQvT0Jj8Vn', // grupo existente; desde el 13-dic solo los administradores envían
+  grupoNombre: 'Vuelve a ti · Camino al 11:11',                      // nombre que hoy muestra WhatsApp; cambiarlo o vaciarlo cuando Satya lo renombre
+  salaUrl: '',                             // PENDIENTE: enlace para entrar a la sala el lunes 21 (mientras esté vacío, la sala dice que llega por correo)
+  video: '',                               // PENDIENTE: id de YouTube o URL del reproductor, para la retransmisión y la grabación
   despues: 'https://satsang.schooloflove.cl/?utm_source=vuelveati&utm_medium=redirect&utm_campaign=solsticio'
 };
 window.SOLSTICIO = window.SATSANG;
