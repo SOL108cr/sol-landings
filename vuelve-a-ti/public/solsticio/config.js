@@ -1,5 +1,5 @@
 // Solsticio en vivo con Satya · configuración de la fecha vigente.
-// Pendientes: salaUrl (enlace de la sala del lunes 21) y video (retransmisión y grabación).
+// Pendiente: video (retransmisión y grabación).
 window.SATSANG = {
   fecha: 'lunes 21 de diciembre',
   fechaCorta: 'lun 21-dic',
@@ -13,7 +13,7 @@ window.SATSANG = {
   formInscritos: '205945912042719222',     // formulario de MailerLite (doble confirmación)
   grupoWhatsApp: 'https://chat.whatsapp.com/KXnWn2tNNPdKiQvT0Jj8Vn', // grupo existente; desde el 13-dic solo los administradores envían
   grupoNombre: 'Vuelve a ti · School of Love',                      // nombre del grupo en WhatsApp desde el 13-dic (antes «Vuelve a ti · Camino al 11:11»)
-  salaUrl: '',                             // PENDIENTE: enlace para entrar a la sala el lunes 21 (mientras esté vacío, la sala dice que llega por correo)
+  salaUrl: '/solsticio/entrar',            // redirección propia al Zoom del lunes 21 (ver _redirects); el botón aparece cuando abre la sala
   video: '',                               // PENDIENTE: id de YouTube o URL del reproductor, para la retransmisión y la grabación
   despues: 'https://satsang.schooloflove.cl/?utm_source=vuelveati&utm_medium=redirect&utm_campaign=solsticio'
 };
