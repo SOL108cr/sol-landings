@@ -124,15 +124,16 @@
     function pinta() {
       var ahora = Date.now(), nuevo;
       if (HASTA && ahora > HASTA) { location.replace(C.despues); return; }
-      nuevo = ahora < ABRE ? 'antes' : ahora < FIN ? 'abierta' : (RETRA && ahora < RETRA) ? 'entre' : 'video';
+      nuevo = ahora < ABRE - 3 * 3600000 ? 'antes' : ahora < ABRE ? 'pronto' : ahora < FIN ? 'abierta' : (RETRA && ahora < RETRA) ? 'entre' : 'video';
       if (nuevo === estado) return;
       estado = nuevo;
       $('entrar').hidden = true; $('video').hidden = true; $('p2').hidden = true; META = 0;
       $('inscribete').hidden = (estado === 'video');
-      if (estado === 'antes') {
+      if (estado === 'antes' || estado === 'pronto') {
         var local = hora(ABRE, tz), chile = hora(ABRE, 'America/Santiago');
-        $('t').innerHTML = 'La sala abre <em>el lunes 21.</em>';
-        $('p1').textContent = 'A las 20:50 de Chile' + (local && local !== chile && !europa ? ' (' + local + ' en tu hora)' : '') + '. Vuelve a esta página a esa hora: aquí vas a encontrar el botón para entrar. Ese día también te llega el enlace por correo.';
+        var cuando = 'A las 20:50 de Chile' + (local && local !== chile && !europa ? ' (' + local + ' en tu hora)' : '') + '. ';
+        $('t').innerHTML = estado === 'pronto' ? 'La sala abre <em>muy pronto.</em>' : 'La sala abre <em>el lunes 21.</em>';
+        $('p1').textContent = cuando + (estado === 'pronto' ? 'Deja esta página abierta: el botón para entrar aparece aquí mismo cuando abramos.' : 'Vuelve a esta página a esa hora: aquí vas a encontrar el botón para entrar. Ese día también te llega el enlace por correo.');
         if (europa && RETRA) { $('p2').textContent = 'En Europa el vivo es de madrugada. La retransmisión es el martes 22 a las ' + hora(RETRA, tz) + ', aquí mismo.'; $('p2').hidden = false; }
         META = ABRE; $('cuenta-t').textContent = 'La sala abre en';
       } else if (estado === 'abierta') {
