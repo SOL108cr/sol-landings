@@ -10,7 +10,7 @@ window.SATSANG = {
   duracionSeg: 4500,                       // duración prevista: 75 min
   retransmision: '2026-12-22T18:00:00Z',   // mar 22 15:00 de Chile = 19:00 Madrid
   grabacionHasta: '2026-12-24T00:00:00Z',  // mié 23 21:00 de Chile
-  formInscritos: '205945912042719222',     // formulario de MailerLite (doble confirmación)
+  formInscritos: '205945912042719222',     // formulario de MailerLite (sin doble confirmación desde el 14-dic)
   grupoWhatsApp: 'https://chat.whatsapp.com/KXnWn2tNNPdKiQvT0Jj8Vn', // grupo existente; desde el 13-dic solo los administradores envían
   grupoNombre: 'Vuelve a ti · School of Love',                      // nombre del grupo en WhatsApp desde el 13-dic (antes «Vuelve a ti · Camino al 11:11»)
   salaUrl: '/solsticio/entrar',            // redirección propia al Zoom del lunes 21 (ver _redirects); el botón aparece cuando abre la sala
