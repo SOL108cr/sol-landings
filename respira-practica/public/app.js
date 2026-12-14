@@ -119,7 +119,7 @@
       if (!response.ok || result.ok === false || result.delivery !== true) throw new Error("delivery_failed");
       renderThankYou(firstName, result, marketingOptin);
     } catch (err) {
-      submitting = false; button.disabled = false; button.textContent = "Abrir mi práctica gratuita"; setStatus("No pudimos confirmar la respuesta. Inténtalo de nuevo: conservamos el identificador de esta solicitud para evitar registros duplicados.", "error");
+      submitting = false; button.disabled = false; button.textContent = "Abrir mi práctica"; setStatus("No pudimos confirmar la respuesta. Inténtalo de nuevo: conservamos el identificador de esta solicitud para evitar registros duplicados.", "error");
     }
   });
   form.addEventListener("focusin", function () {

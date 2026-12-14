@@ -14,7 +14,6 @@
 
   // Después del Portal 11:11 (mié 11-nov, 14:15 Chile) ya no se ofrece el camino.
   if (Date.now() >= Date.UTC(2026, 10, 11, 17, 15)) {
-    var seguir = document.getElementById('seguir'); if (seguir) seguir.hidden = true;
     var casilla = camino && camino.closest('.casilla'); if (casilla) { casilla.hidden = true; camino.checked = false; }
   }
 
