@@ -54,3 +54,7 @@
 # Landing del solsticio 21-dic: no indexar
 /solsticio*
   X-Robots-Tag: noindex, nofollow
+
+/regalos*
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow
