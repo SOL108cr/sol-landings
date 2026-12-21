@@ -13,6 +13,7 @@
   var EUROPA = false; // se decide más abajo, por la zona horaria del dispositivo
   var DURA = (C.duracionSeg > 0 ? C.duracionSeg : 75 * 60) * 1000;
   var FIN_EVENTO = INICIO + DURA;
+  var POST = Date.now() > FIN_EVENTO; // terminado el vivo: lo que importa es la retransmisión (ver fases.js)
   var QUIETO = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function $(id) { return document.getElementById(id); }
@@ -33,13 +34,13 @@
   function fmtUTC(ms) { return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
   function calendario() {
     // En Europa se agenda la retransmisión. En iPhone, iPad y Mac se entrega un archivo .ics; en el resto, Google Calendar.
-    var desde = EUROPA ? RETRA : INICIO;
+    var desde = (EUROPA || POST) ? RETRA : INICIO;
     var ua = navigator.userAgent || '';
     var apple = /iPhone|iPad|iPod|Macintosh/.test(ua);
     var dentroDeApp = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Line\//.test(ua); // navegadores internos: no abren archivos .ics
-    if (apple && !dentroDeApp && !C.vistaPrevia) { $('gcal').href = '/solsticio/' + (EUROPA ? 'solsticio-retransmision.ics' : 'solsticio.ics'); $('gcal').removeAttribute('target'); return; }
+    if (apple && !dentroDeApp && !C.vistaPrevia) { $('gcal').href = '/solsticio/' + ((EUROPA || POST) ? 'solsticio-retransmision.ics' : 'solsticio.ics'); $('gcal').removeAttribute('target'); return; }
     $('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-      + '&text=' + encodeURIComponent(EUROPA ? 'Solsticio con Satya · retransmisión · School of Love' : 'Solsticio en vivo con Satya · School of Love')
+      + '&text=' + encodeURIComponent((EUROPA || POST) ? 'Solsticio con Satya · retransmisión · School of Love' : 'Solsticio en vivo con Satya · School of Love')
       + '&dates=' + fmtUTC(desde) + '/' + fmtUTC(desde + DURA)
       + '&details=' + encodeURIComponent('Más información: ' + PAGINA + '\nEl enlace para entrar te llega por correo. Un lugar tranquilo y, si puedes, audífonos o auriculares.')
       + '&location=' + encodeURIComponent(PAGINA);
@@ -100,9 +101,9 @@
   /* ---- Cuenta hasta el encuentro (en Europa, hasta la retransmisión) ---- */
   (function () {
     var caja = $('cuenta');
-    var META = EUROPA ? RETRA : INICIO;
+    var META = (EUROPA || POST) ? RETRA : INICIO;
     if (!caja || !META) return;
-    if (EUROPA) $('cuenta-t').textContent = 'Tu retransmisión empieza en';
+    if (EUROPA || POST) $('cuenta-t').textContent = 'Tu retransmisión empieza en';
     function pinta() {
       var falta = META - Date.now();
       if (falta <= 0) { caja.hidden = true; return false; }
@@ -212,7 +213,7 @@
     var primer = n.split(' ')[0];
     if ($('web').value) { mostrarGracias(primer, true); return; } // trampa: simula sin enviar
     if (!C.formInscritos) { falla(status, 'Estamos terminando de abrir las inscripciones. Vuelve en un rato o escríbenos y te avisamos.'); return; }
-    enviando = true; b.disabled = true; b.textContent = 'Guardando…'; f.setAttribute('aria-busy', 'true');
+    ETIQ = b.innerHTML; enviando = true; b.disabled = true; b.textContent = 'Guardando…'; f.setAttribute('aria-busy', 'true');
     enviar(datos(n, e, { fuente: fuente }), C.formInscritos).then(function (ok) {
       enviando = false; b.disabled = false; b.innerHTML = ETIQ; f.removeAttribute('aria-busy');
       if (!ok) { falla(status, 'No pudimos guardar tu inscripción. Revisa que el correo esté bien escrito y vuelve a intentar.'); return; }

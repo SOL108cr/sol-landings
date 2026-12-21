@@ -9,7 +9,7 @@ window.SATSANG = {
   abreSala: '2026-12-21T23:50:00Z',        // 20:50 de Chile
   duracionSeg: 4500,                       // duración prevista: 75 min
   retransmision: '2026-12-22T18:00:00Z',   // mar 22 15:00 de Chile = 19:00 Madrid
-  grabacionHasta: '2026-12-24T00:00:00Z',  // mié 23 21:00 de Chile
+  grabacionHasta: '2027-01-11T03:00:00Z',  // dom 10-ene 24:00 de Chile. Antes: mié 23 21:00. Satya, lun 21-dic 09:4x: la grabación queda abierta «mientras el reel traiga gente»; se revisa el dom 27
   formInscritos: '205945912042719222',     // formulario de MailerLite (sin doble confirmación desde el 14-dic)
   grupoWhatsApp: 'https://chat.whatsapp.com/KXnWn2tNNPdKiQvT0Jj8Vn', // grupo existente; desde el 13-dic solo los administradores envían
   grupoNombre: 'Vuelve a ti · School of Love',                      // nombre del grupo en WhatsApp desde el 13-dic (antes «Vuelve a ti · Camino al 11:11»)
