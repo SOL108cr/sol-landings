@@ -58,8 +58,8 @@
     p3.querySelector('.paso-c').textContent = R ? 'Martes 22 · 15:00 de Chile' : 'Ahora';
     p3.querySelector('h3').textContent = R ? 'La retransmisión' : 'La grabación';
     p3.querySelector('p:last-child').textContent = R
-      ? 'Completa, a las 19:00 de España. Después queda la grabación en la misma página.'
-      : 'El encuentro completo, para verlo a tu ritmo.';
+      ? 'Completa, a las 19:00 de España. La grabación queda aquí hasta el domingo 10 de enero, inclusive.'
+      : 'El encuentro completo, para verlo a tu ritmo hasta el domingo 10 de enero, inclusive.';
   }
 
   // Quién guía
@@ -99,7 +99,7 @@
   for (var f = 0; f < faq.length; f++) {
     var q = faq[f].querySelector('summary').textContent, d = faq[f].querySelector('div p');
     if (/cámara/.test(q)) d.textContent = 'No. Es un video que ves en la página. Puedes cantar o solo escuchar.';
-    else if (/no puedo a esa hora/.test(q)) { if (R) d.textContent = 'Después de la retransmisión, la grabación queda en la misma página.'; else faq[f].hidden = true; }
+    else if (/no puedo a esa hora/.test(q)) { if (R) d.textContent = 'La grabación seguirá disponible en la misma página hasta el domingo 10 de enero, inclusive.'; else faq[f].hidden = true; }
     else if (/Portal Origen/.test(q)) faq[f].hidden = true;
   }
 

@@ -72,12 +72,17 @@
 
       <div class="panel">
         <div class="reflejo" aria-hidden="true"></div>
-        <p class="cuando"><span>La sala · lun 21 dic · 21:00 de Chile</span></p>
+        <p class="cuando"><span>La sala del solsticio</span></p>
         <h1 id="t">La sala abre <em>el lunes 21.</em></h1>
         <p class="bajada" id="p1">A las 20:50 de Chile. Vuelve a esta página a esa hora: aquí vas a encontrar el botón para entrar. Ese día también te llega el enlace por correo.</p>
         <p class="bajada" id="p2" hidden></p>
         <a class="btn" id="entrar" href="#" target="_blank" rel="noopener" hidden><span class="btn-sol" aria-hidden="true"></span>Entrar a la sala</a>
         <div class="video" id="video" hidden></div>
+        <aside id="continuidad" hidden aria-label="Seguir practicando en Portal Origen" style="max-width:36rem;margin:28px auto 0;padding:22px 4px 0;border-top:1px solid currentColor">
+          <p><strong>¿A quién te gustaría escuchar con más atención?</strong></p>
+          <p style="margin:12px auto 18px;line-height:1.6">En «Un corazón tranquilo» te acompaño durante siete días a llevar la meditación a esa conversación. Reserva 14 minutos para empezar. La práctica está incluida en Reset Sagrado, el plan Estándar de Portal Origen.</p>
+          <a class="btn" href="https://portal.schooloflove.cl/?utm_source=solsticio&amp;utm_medium=retransmision&amp;utm_campaign=solsticio_2026#primera-semana" target="_blank" rel="noopener">Ver la primera semana</a>
+        </aside>
 
         <div class="cuenta" id="cuenta" hidden>
           <p class="cuenta-t" id="cuenta-t">La sala abre en</p>
@@ -120,6 +125,7 @@
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     var europa = /^(Europe|Atlantic\/(Canary|Madeira)|Africa\/Ceuta)/.test(tz);
     var META = 0, estado = '';
+    var FIN_INVITACION = Date.parse('2026-12-25T00:00:00-03:00');
 
     function pinta() {
       var ahora = Date.now(), nuevo;
@@ -146,12 +152,12 @@
         }
       } else if (estado === 'entre') {
         $('t').innerHTML = 'El vivo <em>ya terminó.</em>';
-        $('p1').textContent = 'La retransmisión es el martes 22 a las 15:00 de Chile (19:00 en Madrid), aquí mismo. Después queda la grabación, abierta hasta el miércoles 23 a las 21:00 de Chile.';
+        $('p1').textContent = 'La retransmisión es el martes 22 a las 15:00 de Chile (19:00 en Madrid), aquí mismo. Después queda la grabación, abierta hasta el domingo 10 de enero, inclusive.';
         META = RETRA; $('cuenta-t').textContent = 'La retransmisión empieza en';
       } else {
         $('t').innerHTML = 'Retransmisión <em>y grabación.</em>';
         if (C.video) {
-          $('p1').textContent = 'Queda abierta hasta el miércoles 23 a las 21:00 de Chile.';
+          $('p1').textContent = 'Queda abierta hasta el domingo 10 de enero, inclusive.';
           var src = /^https?:/.test(C.video) ? C.video : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(C.video) + '?rel=0';
           $('video').innerHTML = '<iframe title="Solsticio con Satya" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
           $('video').firstChild.src = src; $('video').hidden = false;
@@ -163,6 +169,8 @@
     function dos(n) { return (n < 10 ? '0' : '') + n; }
     function tic() {
       pinta();
+      var ocultar = estado !== 'video' || !C.video || Date.now() >= FIN_INVITACION;
+      if ($('continuidad').hidden !== ocultar) $('continuidad').hidden = ocultar;
       var caja = $('cuenta'), falta = META - Date.now();
       if (!META || falta <= 0) { caja.hidden = true; }
       else {
