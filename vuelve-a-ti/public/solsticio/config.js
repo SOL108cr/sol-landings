@@ -7,7 +7,7 @@ window.SATSANG = {
   instante: '2026-12-21T20:50:00Z',        // el solsticio: 17:50 de Chile, 21:50 de España
   inicio: '2026-12-22T00:00:00Z',          // 21:00 de Chile (UTC-3)
   abreSala: '2026-12-21T23:50:00Z',        // 20:50 de Chile
-  duracionSeg: 4500,                       // duración prevista: 75 min
+  duracionSeg: 5844,                       // duración prevista: 75 min
   retransmision: '2026-12-22T18:00:00Z',   // mar 22 15:00 de Chile = 19:00 Madrid
   grabacionHasta: '2027-01-11T03:00:00Z',  // dom 10-ene 24:00 de Chile. Antes: mié 23 21:00. Satya, lun 21-dic 09:4x: la grabación queda abierta «mientras el reel traiga gente»; se revisa el dom 27
   formInscritos: '205945912042719222',     // formulario de MailerLite (sin doble confirmación desde el 14-dic)
