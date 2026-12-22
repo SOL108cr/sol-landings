@@ -14,7 +14,7 @@ window.SATSANG = {
   grupoWhatsApp: 'https://chat.whatsapp.com/KXnWn2tNNPdKiQvT0Jj8Vn', // grupo existente; desde el 13-dic solo los administradores envían
   grupoNombre: 'Vuelve a ti · School of Love',                      // nombre del grupo en WhatsApp desde el 13-dic (antes «Vuelve a ti · Camino al 11:11»)
   salaUrl: '/solsticio/entrar',            // redirección propia al Zoom del lunes 21 (ver _redirects); el botón aparece cuando abre la sala
-  video: '',                               // PENDIENTE: id de YouTube o URL del reproductor, para la retransmisión y la grabación
+  video: 'QY2PXC2J2-U',                               // PENDIENTE: id de YouTube o URL del reproductor, para la retransmisión y la grabación
   despues: 'https://satsang.schooloflove.cl/?utm_source=vuelveati&utm_medium=redirect&utm_campaign=solsticio'
 };
 window.SOLSTICIO = window.SATSANG;
