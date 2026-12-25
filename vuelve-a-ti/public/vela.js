@@ -8,6 +8,8 @@
 
   function abrir(enfocar) {
     form.hidden = true; $('regalo').hidden = false; $('main').className = 'ancho';
+    // invitación al lunes 28-dic: se apaga sola a las 19:30 de Chile
+    if (Date.now() < Date.parse('2026-12-28T19:30:00-03:00')) $('lunes').hidden = false;
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + VIDEO + '?start=' + INICIO + '&rel=0&playsinline=1';
     f.title = 'Meditación guiada con Satya y Navkiran'; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true;
