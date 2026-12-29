@@ -7,12 +7,13 @@ const FUERA = {
   '/portal-origen': 'https://portal.schooloflove.cl/?utm_source=schooloflove.cl&utm_medium=web&utm_campaign=portada',
   '/clase-divine-touch': 'https://volveracasa.schooloflove.cl/?utm_source=schooloflove.cl&utm_medium=web&utm_campaign=portada',
   '/decreto': 'https://vuelveati.schooloflove.cl/decreto?utm_source=schooloflove.cl&utm_medium=web&utm_campaign=portada',
+  '/comprar-libros': 'https://hotmart.com/es/marketplace/productos/pack-digital-libros-shaeluvae-llaves-del-alma/U101495451N',
   '/lista-divine-touch': 'https://espera-dt.schooloflove.cl/',
 };
 const IGUAL = {
   '/sesion': '/sesiones', '/himalaya': '/cachemira', '/portal': '/portal-origen', '/regalo': '/#regalo', '/contacto': '/#contacto',
   '/nosotros': '/satya-y-navkiran', '/quienes-somos': '/satya-y-navkiran', '/about': '/satya-y-navkiran', '/satya': '/satya-y-navkiran', '/navkiran': '/satya-y-navkiran',
-  '/home': '/', '/inicio': '/', '/formaciones': '/formaciones-school-of-love', '/clases': '/kundalini-yoga',
+  '/libro': '/libros', '/llaves-del-alma': '/libros', '/shaeluvae': '/libros', '/home': '/', '/inicio': '/', '/formaciones': '/formaciones-school-of-love', '/clases': '/kundalini-yoga',
   '/_manage-consent/unsubscribe': '/baja', '/unsubscribe': '/baja',
 };
 // Direcciones de la web vieja, cada una a su página más parecida (las que no tienen equivalente responden 404 con puertas).
@@ -23,7 +24,7 @@ const VIEJAS = [
   [/^\/(kundalini-yoga-|clases-|yoga-)/, '/kundalini-yoga'],
   [/(gratis|7-pasos|activacion-codigo)/, '/#regalo'],
 ];
-const PROPIAS = new Set(['/', '/divine-touch', '/satya-y-navkiran', '/formaciones-school-of-love', '/kundalini-yoga', '/conciencia', '/baja']);
+const PROPIAS = new Set(['/', '/divine-touch', '/satya-y-navkiran', '/formaciones-school-of-love', '/kundalini-yoga', '/conciencia', '/libros', '/baja']);
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://assets.mailerlite.com https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; form-action 'self' https://assets.mailerlite.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
 
 const ir = (a, u, c) => {

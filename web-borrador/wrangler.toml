@@ -1,5 +1,0 @@
-# Cloudflare Pages (la cuenta ya tiene los 100 Workers del plan sin costo, así que esto no puede ser un Worker nuevo).
-# Publicado el mar 29-dic-2026 en www.schooloflove.cl (schooloflove.cl redirige ahí). La copia de schooloflove-web.pages.dev no se indexa. DNS anterior: DNS-ANTES-29dic.md
-name = "schooloflove-web"
-pages_build_output_dir = "./public"
-compatibility_date = "2026-09-01"
