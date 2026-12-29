@@ -22,12 +22,31 @@
     var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     $('ios').hidden = !ios; $('g1').hidden = $('g2').hidden = ios;
   }
+  // Video «El corazón y el decreto» (7:36): se carga al tocarlo. Al terminar vuelve la portada, así YouTube no alcanza a mostrar otros videos.
+  var VIDEO = 'W6tvTikGV7I', caja = $('video'), ver = $('ver'), marco = null;
+  function cerrarVideo() { if (marco) { caja.replaceChild(ver, marco); marco = null; } }
+  ver.addEventListener('click', function () {
+    var f = marco = document.createElement('iframe');
+    f.title = 'El corazón y el decreto, con Satya'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    var oir = function () { if (marco === f) f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', '*'); };
+    f.onload = function () { oir(); setTimeout(oir, 1500); setTimeout(oir, 4000); };
+    f.src = 'https://www.youtube-nocookie.com/embed/' + VIDEO + '?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&hl=es&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    caja.replaceChild(f, ver); f.focus();
+  });
+  window.addEventListener('message', function (ev) {
+    if (!marco || ev.source !== marco.contentWindow || ev.origin !== 'https://www.youtube-nocookie.com') return;
+    var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+    var i = m.info || {};
+    if ((m.event === 'onStateChange' && m.info === 0) || i.playerState === 0 || i.currentTime > 455.9) cerrarVideo();
+  });
+
   function abrir(enfocar) {
     fechas();
     [].forEach.call($('lineas').children, function (l, i) { l.style.setProperty('--i', i); });
     $('puerta').hidden = true; $('regalo').hidden = false; document.body.className = 'luz' + (enfocar ? ' abre' : '');
     document.querySelector('meta[name=theme-color]').content = '#fff3dc';
-    if (enfocar) { window.scrollTo(0, 0); $('td').focus({preventScroll: true}); }
+    if (enfocar) { window.scrollTo(0, 0); $('h-con').focus({preventScroll: true}); }
   }
   // ?ya=1: enlace del correo. Quien ya lo pidió en este teléfono entra directo.
   if (q.get('ya') === '1') { abrir(false); return; }

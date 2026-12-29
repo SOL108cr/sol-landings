@@ -52,6 +52,14 @@ h2{font:400 30px/1.15 Semilla,Georgia,serif;margin:0 0 10px;text-align:center;te
 .abre .lineas li{animation:sale .9s both ease-out;animation-delay:calc(var(--i)*.16s + .25s)}
 @keyframes sale{from{opacity:0;filter:blur(9px)}to{opacity:1;filter:none}}
 .semilla{display:block;width:11px;height:15px;margin:30px auto;background:var(--gran);border-radius:50% 50% 50% 50%/64% 64% 36% 36%}
+.conmigo{margin:0 0 40px;text-align:center}.conmigo h2{margin:0 0 6px;outline:none}.conmigo p{margin:0 0 16px;font-size:19px}
+.video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#2a0a14;box-shadow:0 14px 40px #4a0d2238}
+.video iframe,#ver{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none}
+#ver img{display:block;width:100%;height:100%;object-fit:cover}
+#ver span{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:#fff3dc;box-shadow:0 6px 26px #4a0d2266;transition:transform .12s ease-out}
+#ver span:before{content:"";position:absolute;left:29px;top:22px;border-left:22px solid var(--vino);border-top:14px solid transparent;border-bottom:14px solid transparent}
+#ver:active span{transform:scale(.94)}#ver:focus-visible{outline-offset:-5px}
+@media (max-width:480px){.video{margin:0 -10px}}
 .que{text-align:center;font-size:19px;margin:0 auto;max-width:25em;text-wrap:pretty}
 .cred{text-align:center;font-size:15px;color:#7c4a58;margin:16px auto 0;max-width:27em}
 section.p{margin:44px 0 0}
@@ -88,6 +96,11 @@ body:not(.luz) footer{background:none;color:var(--soft)}
 </div></div>
 <div id="regalo" hidden><div class="ancho">
 <p class="hoy" id="hoy" hidden>Es hoy. A las 11:11 de la mañana y a las 11:11 de la noche, en tu hora.</p>
+<section class="conmigo" aria-labelledby="h-con">
+<h2 id="h-con" tabindex="-1">Hazlo conmigo</h2>
+<p>Siete minutos, en un lugar tranquilo</p>
+<div class="video" id="video"><button type="button" id="ver" aria-label="Ver el video, siete minutos"><img src="/decreto-img/conmigo.jpg" width="1120" height="630" alt=""><span aria-hidden="true"></span></button></div>
+</section>
 <h2 id="td" tabindex="-1">Tu decreto</h2>
 <ul class="lineas" id="lineas">
 <li>Yo soy</li>
@@ -132,6 +145,6 @@ body:not(.luz) footer{background:none;color:var(--soft)}
 </div></div>
 </main>
 <footer>Satya y Navkiran · School of Love<br><a href="mailto:satya@schooloflove.cl">satya@schooloflove.cl</a></footer>
-<script src="/decreto.js?v=1" defer></script>
+<script src="/decreto.js?v=2" defer></script>
 </body>
 </html>
