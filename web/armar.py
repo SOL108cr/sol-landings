@@ -118,7 +118,7 @@ hoja('/divine-touch', 'Qué es Divine Touch · el método de Satya y Navkiran ·
    ('Qué se trabaja en una sesión?', 'Casi siempre se parte por tres cosas: lo que vienes cargando, las emociones que te guardaste y las ideas que te repites. Con quien trae más camino, el trabajo puede ir más profundo. Nadie te empuja ni tienes que hacerlo bien.'),
    ('Es una terapia?', 'Es una mezcla entre coaching y una terapia energética y espiritual. No es psicoterapia.'),
    ('Se puede hacer en línea?', 'Sí. Las sesiones son por videollamada, desde cualquier país, o en persona en Cachagua, en la costa central de Chile.'),
-   ('Quién creó Divine Touch?', 'Satya Singh y Navkiran Kaur, juntos. Nació de años de práctica de Kundalini Yoga, meditación y sesiones con personas. Desde 2022 lleva el nombre de Divine Touch.'),
+   ('Quién creó Divine Touch?', 'Satya Singh y Navkiran Kaur, juntos. Es un método propio, que han ido recibiendo, practicando y enseñando durante años. Desde 2022 lleva el nombre de Divine Touch.'),
    ('Necesito tener experiencia en meditación?', 'No. Reciben a personas que empiezan y a personas que llevan años de práctica, retiros o formaciones y sienten que algo no termina de asentarse.'),
    ('Se puede aprender Divine Touch?', 'Sí. Existe una formación para aprender a acompañar a otros. Hoy no hay una fecha abierta: <a href="/formaciones-school-of-love">aquí cuentan cómo saber cuándo parte la próxima</a>.'),
    ('Cómo puedo conocerlo antes de una sesión?', 'Con una clase completa de Satya y Navkiran, que recibes por correo y ves cuando quieras. <a href="/clase-divine-touch">Pedir la clase de Divine Touch</a>.')],
