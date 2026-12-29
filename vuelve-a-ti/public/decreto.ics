@@ -1,0 +1,34 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//School of Love//Decreto 2027//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:decreto-2027-manana@schooloflove.cl
+DTSTAMP:20261229T130000Z
+DTSTART:20270101T111100
+DTEND:20270101T112100
+SUMMARY:11:11 · Decir el decreto
+DESCRIPTION:De pie\, con la mano en el pecho. Respira tres veces y dilo en voz alta.\nhttps://vuelveati.schooloflove.cl/decreto?ya=1
+URL:https://vuelveati.schooloflove.cl/decreto?ya=1
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:11:11 · Decir el decreto
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:decreto-2027-noche@schooloflove.cl
+DTSTAMP:20261229T130000Z
+DTSTART:20270101T231100
+DTEND:20270101T232100
+SUMMARY:11:11 de la noche · Decir el decreto
+DESCRIPTION:Una vez más\, en voz alta. Después\, un minuto en silencio.\nhttps://vuelveati.schooloflove.cl/decreto?ya=1
+URL:https://vuelveati.schooloflove.cl/decreto?ya=1
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:11:11 de la noche · Decir el decreto
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
