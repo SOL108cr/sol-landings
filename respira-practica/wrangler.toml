@@ -2,10 +2,12 @@ name = "respira-tu-origen-staging"
 main = "./src/index.js"
 compatibility_date = "2026-05-07"
 workers_dev = false
-routes = [
-  { pattern = "respira-staging.schooloflove.cl", custom_domain = true },
-  { pattern = "practica.schooloflove.cl", custom_domain = true }
-]
+# Direcciones ya conectadas a este Worker en Cloudflare:
+#   practica.schooloflove.cl (producción) y respira-staging.schooloflove.cl (pruebas)
+# No van en "routes": con workers_dev = false, wrangler revisa las rutas de la zona
+# antes de terminar, el token de GitHub no tiene ese permiso y el job falla aunque el
+# código ya esté publicado. Sin "routes", wrangler no toca las direcciones.
+# Para agregar o quitar una dirección: panel de Cloudflare, "Domains & Routes" del Worker.
 
 [assets]
 directory = "./public"
