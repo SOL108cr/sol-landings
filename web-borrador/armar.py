@@ -47,7 +47,7 @@ def pagina(ruta, titulo, desc, cuerpo, grafo, img='/i/og.jpg', extra='', clase='
 <meta property="og:type" content="website"><meta property="og:locale" content="es_LA"><meta property="og:site_name" content="School of Love">
 <meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{D+img}"><meta property="og:url" content="{url}">
 <link rel="preload" href="/i/titulo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/web.css?v=10">
+<link rel="stylesheet" href="/web.css?v=11">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body class="{clase}">
