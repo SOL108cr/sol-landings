@@ -152,17 +152,19 @@ jobs:
 # ───────────────────────────────────────────────────────────────────────────
 
   deploy-web:
-    name: 🏠 schooloflove.cl (portada y páginas propias · vista previa en casa.schooloflove.cl)
+    name: 🏠 schooloflove.cl (portada y páginas propias · vista previa en schooloflove-web.pages.dev)
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 217bc3420af5e0d4007dc2336df35db2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: 217bc3420af5e0d4007dc2336df35db2
-          workingDirectory: web
-          wranglerVersion: "4.138.0"
-          command: deploy
+      - name: Crear el proyecto la primera vez
+        working-directory: web
+        run: npx -y wrangler@4.138.0 pages project create schooloflove-web --production-branch=main || true
+      - name: Publicar
+        working-directory: web
+        run: npx -y wrangler@4.138.0 pages deploy --branch=main

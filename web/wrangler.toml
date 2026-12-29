@@ -1,15 +1,5 @@
+# Cloudflare Pages (la cuenta ya tiene los 100 Workers del plan sin costo, así que esto no puede ser un Worker nuevo).
+# Vista previa sin indexar: https://schooloflove-web.pages.dev. Al publicar se suman www.schooloflove.cl y schooloflove.cl como dominios del proyecto.
 name = "schooloflove-web"
-main = "worker.js"
+pages_build_output_dir = "./public"
 compatibility_date = "2026-09-01"
-workers_dev = false
-# Vista previa: casa.schooloflove.cl (sin indexar). Al publicar se suman www.schooloflove.cl y schooloflove.cl.
-routes = [
-  { pattern = "casa.schooloflove.cl", custom_domain = true }
-]
-
-[assets]
-directory = "./public"
-binding = "ASSETS"
-html_handling = "auto-trailing-slash"
-not_found_handling = "404-page"
-run_worker_first = true
