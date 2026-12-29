@@ -168,3 +168,7 @@ jobs:
       - name: Publicar
         working-directory: web
         run: npx -y wrangler@4.138.0 pages deploy --branch=main
+      - name: Publicar el borrador (borrador.schooloflove-web.pages.dev, sin indexar)
+        if: hashFiles('web-borrador/public/index.html') != ''
+        working-directory: web-borrador
+        run: npx -y wrangler@4.138.0 pages deploy --branch=borrador
