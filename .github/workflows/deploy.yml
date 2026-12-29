@@ -150,3 +150,19 @@ jobs:
 #   - Cambiar: name, workingDirectory
 #
 # ───────────────────────────────────────────────────────────────────────────
+
+  deploy-web:
+    name: 🏠 schooloflove.cl (portada y páginas propias · vista previa en casa.schooloflove.cl)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 217bc3420af5e0d4007dc2336df35db2
+          workingDirectory: web
+          wranglerVersion: "4.138.0"
+          command: deploy
