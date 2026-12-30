@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//School of Love//Decreto 11 de enero//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:decreto-2027-once-del-uno@schooloflove.cl
+DTSTAMP:20261230T220000Z
+DTSTART:20270111T141100Z
+DTEND:20270111T143300Z
+SUMMARY:11:11 · El decreto, juntos y en vivo
+DESCRIPTION:Once del uno. Las doce líneas\, una por respiración\, con Satya. El enlace te llega por correo ese día.\nhttps://vuelveati.schooloflove.cl/decreto?ya=1#juntos
+URL:https://vuelveati.schooloflove.cl/decreto?ya=1#juntos
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En diez minutos\, el decreto juntos
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

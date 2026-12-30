@@ -45,6 +45,11 @@ body.luz{background:var(--papel);color:var(--vino)}
 .ancho{max-width:560px;margin:0 auto}
 .hoy{margin:0 auto 22px;max-width:460px;text-align:center;font:20px/1.35 Semilla,Georgia,serif;background:var(--vino);color:var(--papel);border-radius:16px;padding:14px 18px}
 h2{font:400 30px/1.15 Semilla,Georgia,serif;margin:0 0 10px;text-align:center;text-wrap:balance}
+.voz{margin:30px auto 0;max-width:420px;text-align:center}.voz h2{font-size:25px;margin:0 0 4px}.voz p{margin:0 0 14px;font-size:18px}.voz audio{display:block;width:100%;height:54px}
+.enl{display:inline-block;padding:11px 0;margin-top:6px;color:var(--vino);font-size:18px;text-underline-offset:4px}
+.junt{background:var(--vino);color:var(--papel);border-radius:18px;padding:28px 20px 26px;text-align:center}.junt p{margin:0 auto 14px;max-width:24em;font-size:19px;text-wrap:pretty}
+.junt .hora{font:26px/1.25 Semilla,Georgia,serif;margin:4px auto 6px}.junt .zonas{font-size:16.5px;color:#eed9cf}
+.junt .b{background:var(--papel);color:var(--vino);max-width:380px;margin:18px auto 0}
 #td{font-size:20px;letter-spacing:.06em;margin-bottom:22px;outline:none}
 .lineas{list-style:none;margin:0;padding:0;text-align:center;font:clamp(20px,5.6vw,27px)/1.3 Semilla,Georgia,serif;text-wrap:balance}
 .lineas li{margin:0 0 .62em}
@@ -116,6 +121,12 @@ body:not(.luz) footer{background:none;color:var(--soft)}
 <li>En esto radica la paz de Dios</li>
 <li>Todos somos uno</li>
 </ul>
+<div class="voz">
+<h2>Escúchalo en mi voz</h2>
+<p>Un minuto y medio, con las doce líneas</p>
+<audio controls preload="none" src="/decreto-img/el-decreto-satya.mp3"></audio>
+<a class="enl" href="/decreto-img/el-decreto-satya.mp3" download="El-decreto-en-la-voz-de-Satya.mp3">Guardarlo en mi teléfono</a>
+</div>
 <span class="semilla" aria-hidden="true"></span>
 <p class="que">Este decreto fue canalizado para transformar la psiquis humana y abrirla a las posibilidades de una nueva humanidad. Dilo en voz alta y despacio. Deja que cada línea caiga antes de decir la que sigue.</p>
 <p class="cred">Las tres líneas que van de «Nada real» a «la paz de Dios» son de Un curso de milagros.</p>
@@ -132,6 +143,19 @@ body:not(.luz) footer{background:none;color:var(--soft)}
 <a class="b s" id="g2" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=11%3A11%20de%20la%20noche%20%C2%B7%20Decir%20el%20decreto&amp;dates=20270101T231100/20270101T232100&amp;details=Una%20vez%20m%C3%A1s%2C%20en%20voz%20alta.%20Despu%C3%A9s%2C%20un%20minuto%20en%20silencio.%20https%3A%2F%2Fvuelveati.schooloflove.cl%2Fdecreto%3Fya%3D1">Y a las 11:11 de la noche</a>
 </div>
 </section>
+<section class="p" id="juntos" aria-labelledby="h-jun"><div class="junt">
+<h2 id="h-jun">El lunes 11 lo decimos juntos</h2>
+<p>Es once del uno, de un año once. Nos vemos en vivo 22 minutos: las doce líneas, una por respiración, y un minuto de silencio.</p>
+<p class="hora" id="hora">A las 11:11 de Chile</p>
+<p class="zonas">8:11 en México · 9:11 en Colombia, Perú y Ecuador · 11:11 en Chile y Argentina · 15:11 en España</p>
+<a class="b" id="jcal" href="/decreto-11.ics">Avísame ese día</a>
+<p style="margin:16px auto 0">El enlace te llega por correo esa misma mañana.</p>
+</div></section>
+<section class="p c" id="grupo" aria-labelledby="h-gru" hidden>
+<h2 id="h-gru">Un grupo de WhatsApp para este decreto</h2>
+<p>Ahí te dejo el audio y te aviso cuándo lo decimos juntos. Escribo solo yo, y las demás personas no ven tu número.</p>
+<a class="b" id="gwa" rel="noopener" href="#">Entrar al grupo</a>
+</section>
 <section class="p c" aria-labelledby="h-env">
 <h2 id="h-env">Hay alguien que cruzó contigo estos nueve años?</h2>
 <p id="env-t">Envíaselo. Los que vienen, los pueden empezar con las mismas palabras.</p>
@@ -145,6 +169,6 @@ body:not(.luz) footer{background:none;color:var(--soft)}
 </div></div>
 </main>
 <footer>Satya y Navkiran · School of Love<br><a href="mailto:satya@schooloflove.cl">satya@schooloflove.cl</a></footer>
-<script src="/decreto.js?v=2" defer></script>
+<script src="/decreto.js?v=3" defer></script>
 </body>
 </html>

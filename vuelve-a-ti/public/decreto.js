@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var URL_FORM = 'https://assets.mailerlite.com/jsonp/2197783/forms/208197001389541145/subscribe', KEY = 'sol_decreto_v1';
+  var GRUPO = '';  // enlace de invitación de la comunidad de WhatsApp del decreto
   var $ = function (i) { return document.getElementById(i); };
   var form = $('f'), boton = $('enviar'), estado = $('estado'), nombre = $('nombre'), email = $('email'), ETIQUETA = boton.textContent;
 
@@ -19,8 +20,19 @@
       $('env-t').textContent = 'Envíaselo. Pueden decirlo el mismo día, a la misma hora, aunque estén lejos.';
       $('wa').href = 'https://wa.me/?text=' + encodeURIComponent('Te comparto este decreto. Es para decirlo en voz alta a las 11:11, con la mano en el pecho 🙏 https://vuelveati.schooloflove.cl/decreto');
     }
+    // El lunes 11 a las 11:11 de Chile, en la hora de cada teléfono. Se esconde al terminar.
+    var cita = new Date(Date.UTC(2027, 0, 11, 14, 11)), ahora = t ? d : new Date();
+    if (ahora.getTime() > cita.getTime() + 22 * 60000) $('juntos').hidden = true;
+    else {
+      var h = cita.toLocaleTimeString('es', {hour: 'numeric', minute: '2-digit', hour12: false});
+      if (h !== '11:11') $('hora').textContent = 'En tu teléfono son las ' + h;
+      if (hoy === 20270111) $('h-jun').textContent = 'Hoy lo decimos juntos';
+    }
+    // Grupo de WhatsApp: aparece solo cuando hay enlace
+    if (GRUPO) { $('gwa').href = GRUPO; $('grupo').hidden = false; }
     var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     $('ios').hidden = !ios; $('g1').hidden = $('g2').hidden = ios;
+    if (!ios) { $('jcal').target = '_blank'; $('jcal').rel = 'noopener'; $('jcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('11:11 · El decreto, juntos y en vivo') + '&dates=20270111T141100Z/20270111T143300Z&details=' + encodeURIComponent('Once del uno. Las doce líneas, una por respiración, con Satya. El enlace te llega por correo ese día. https://vuelveati.schooloflove.cl/decreto?ya=1#juntos'); }
   }
   // Video «El corazón y el decreto» (7:36): se carga al tocarlo. Al terminar vuelve la portada, así YouTube no alcanza a mostrar otros videos.
   var VIDEO = 'W6tvTikGV7I', caja = $('video'), ver = $('ver'), marco = null;
@@ -49,8 +61,9 @@
     if (enfocar) { window.scrollTo(0, 0); $('h-con').focus({preventScroll: true}); }
   }
   // ?ya=1: enlace del correo. Quien ya lo pidió en este teléfono entra directo.
-  if (q.get('ya') === '1') { abrir(false); return; }
-  try { if (localStorage.getItem(KEY) === '1') { abrir(false); return; } } catch (e) {}
+  function ancla() { var o = location.hash.length > 1 && $(location.hash.slice(1)); if (o && !o.hidden) setTimeout(function () { o.scrollIntoView(); }, 60); }
+  if (q.get('ya') === '1') { abrir(false); ancla(); return; }
+  try { if (localStorage.getItem(KEY) === '1') { abrir(false); ancla(); return; } } catch (e) {}
 
   function aviso(m, campo) { estado.textContent = m; if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); } }
   form.addEventListener('submit', function (ev) {
