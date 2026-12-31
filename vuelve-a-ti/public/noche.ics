@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//School of Love//Una sola cosa 11 de enero//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:una-sola-cosa-2027-01-11@schooloflove.cl
+DTSTAMP:20261231T000000Z
+DTSTART:20270112T000000Z
+DTEND:20270112T013000Z
+SUMMARY:Una sola cosa · con Satya\, en vivo
+DESCRIPTION:Trae papel y lápiz. Se entra por aquí:\nhttps://vuelveati.schooloflove.cl/noche
+URL:https://vuelveati.schooloflove.cl/noche
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En quince minutos\, Una sola cosa
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

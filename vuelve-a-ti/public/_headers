@@ -54,3 +54,7 @@
 # Landing del solsticio 21-dic: no indexar
 /solsticio*
   X-Robots-Tag: noindex, nofollow
+
+# Noche del 11-ene: página de quien ya pagó, no indexar
+/noche*
+  X-Robots-Tag: noindex, nofollow
