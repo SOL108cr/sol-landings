@@ -58,3 +58,7 @@
 # Noche del 11-ene: página de quien ya pagó, no indexar
 /noche*
   X-Robots-Tag: noindex, nofollow
+
+# Tus cinco números (también en numeros.schooloflove.cl): letras e imágenes, un mes en el teléfono
+/numeros-img/*
+  Cache-Control: public, max-age=2592000

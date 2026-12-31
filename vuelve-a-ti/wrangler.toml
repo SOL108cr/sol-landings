@@ -1,11 +1,15 @@
 name = "vuelve-a-ti"
+main = "./worker.js"
 compatibility_date = "2026-09-01"
 workers_dev = true
 routes = [
-  { pattern = "vuelveati.schooloflove.cl", custom_domain = true }
+  { pattern = "vuelveati.schooloflove.cl", custom_domain = true },
+  { pattern = "numeros.schooloflove.cl", custom_domain = true }
 ]
 
 [assets]
 directory = "./public"
+binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
+run_worker_first = ["/"]
