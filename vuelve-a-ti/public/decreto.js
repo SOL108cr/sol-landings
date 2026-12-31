@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var URL_FORM = 'https://assets.mailerlite.com/jsonp/2197783/forms/208197001389541145/subscribe', KEY = 'sol_decreto_v1';
-  var GRUPO = '';  // enlace de invitación de la comunidad de WhatsApp del decreto
+  var GRUPO = 'https://chat.whatsapp.com/Eu9fvWE362a7zeSOUs5I3A';  // enlace de invitación de la comunidad de WhatsApp del decreto
   var $ = function (i) { return document.getElementById(i); };
   var form = $('f'), boton = $('enviar'), estado = $('estado'), nombre = $('nombre'), email = $('email'), ETIQUETA = boton.textContent;
 
