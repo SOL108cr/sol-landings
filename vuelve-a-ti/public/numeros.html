@@ -121,6 +121,21 @@ form.fecha{padding:26px 0 40px}
 .dias h3{font-size:30px}
 .lejos{margin-top:20px}
 
+/* portal origen */
+.portal{background:var(--trigo)}
+.portal img{display:block;width:100%;height:auto}
+.portal .caja{padding-block:36px 48px}
+.portal h2{font-size:clamp(35px,9.8vw,44px)}
+.portal .caja>p{margin-top:16px}
+.portal dl{margin-top:26px}
+.portal dl div{padding:15px 0 16px;border-top:1px solid #B98A9366}
+.portal dl div:last-child{border-bottom:1px solid #B98A9366}
+.portal dt{font:400 25px/1.25 Marcellus,Georgia,serif}
+.portal dd{margin-top:4px}
+.portal .boton{margin-top:26px}
+.cerca{padding-top:26px;font-size:18px}
+.cerca a{display:table;padding:11px 0;color:inherit;font-weight:600;text-underline-offset:5px;text-decoration-color:var(--linea)}
+
 /* diez */
 .diez{padding-block:56px 20px}
 .diez details{border-bottom:1px solid #B98A9366}
@@ -196,7 +211,7 @@ footer p+p{margin-top:10px}
     <div class="clase">
       <h2 id="k-titulo"></h2>
       <p>Los diez cuerpos son aspectos de tu psique y de tu experiencia: cómo decides, cómo pones un límite, cuánta energía tienes, cuánto te atreves.</p>
-      <p>Son justamente lo que trabajamos en las clases. Cada uno tiene sus mantras, sus meditaciones y sus kriyas.</p>
+      <p>Son justamente lo que trabajamos en Portal Origen. Cada uno tiene sus mantras, sus meditaciones y sus kriyas.</p>
       <p>Para el tuyo, por ejemplo:</p>
       <dl>
         <div><dt>Mantra</dt><dd id="k-man"></dd></div>
@@ -225,21 +240,24 @@ footer p+p{margin-top:10px}
     </div>
   </div>
 
-  <div class="caja encuentro" id="lejos" hidden>
-    <h2>Ven a trabajarlo con nosotros</h2>
-    <p style="margin-top:14px">Los lunes practicamos en vivo, en línea: respiración, mantra y meditación. No necesitas experiencia.</p>
-    <a class="boton" style="margin-top:24px" href="https://portal.schooloflove.cl/?utm_source=numeros" target="_blank" rel="noopener">Conocer Portal Origen</a>
-  </div>
-  <div class="caja encuentro" id="cerca">
-    <h2>Ven a trabajarlo con nosotros</h2>
-    <p style="margin-top:14px">Respira Cachagua, en Café Maya, al costado del colegio Pacífica. No necesitas experiencia.</p>
-    <div class="dias">
-      <div><h3>Martes, 9:00</h3><p>Kundalini Yoga: kriya, respiración y meditación.</p></div>
-      <div><h3>Jueves, 19:00</h3><p>Respiración, mantra y meditación. Desde el 7 de enero.</p></div>
+  <div class="portal">
+    <img src="/numeros-img/satya-en-linea.webp" alt="Satya sentado en su sala, con un micrófono, listo para guiar la práctica en línea" width="960" height="540" loading="lazy">
+    <div class="caja">
+      <h2 id="p-titulo"></h2>
+      <p>Saber tu número es el comienzo. Lo que mueve algo por dentro es volver a practicar, una semana y otra, y en compañía.</p>
+      <p>Para eso existe Portal Origen, nuestra comunidad de práctica en línea. Entras desde donde estés.</p>
+      <dl>
+        <div><dt>Los lunes, en vivo con Satya</dt><dd>Respiración, mantra y meditación, y un rato para conversar. Se repite el martes, por si no llegas.</dd></div>
+        <div><dt>Tus primeros siete días</dt><dd>Una sola meditación, guiada paso a paso, de 14 minutos o menos al día.</dd></div>
+        <div><dt>Kundalini Yoga</dt><dd>Una clase nueva cada semana, para hacerla en tu casa.</dd></div>
+        <div><dt>La biblioteca</dt><dd>Más de 100 clases y meditaciones grabadas, un retiro y desafíos, a la hora que puedas.</dd></div>
+        <div><dt>La comunidad</dt><dd>Cuentas cómo te fue, preguntas y lees a otros que están en lo mismo.</dd></div>
+      </dl>
+      <p>No necesitas experiencia. Hay dos planes: los lunes y los siete días están en los dos; las clases de yoga y la biblioteca, en Premium.</p>
+      <a class="boton" href="https://portal.schooloflove.cl/?utm_source=numeros&amp;utm_medium=web&amp;utm_campaign=cinconumeros" target="_blank" rel="noopener">Conocer Portal Origen</a>
     </div>
-    <a class="boton" href="https://cachagua.schooloflove.cl" target="_blank" rel="noopener">Ver las clases</a>
-    <p class="lejos">Vives lejos? Los lunes practicamos en vivo, en línea. <a class="enlace" style="padding:0" href="https://portal.schooloflove.cl" target="_blank" rel="noopener">Conocer Portal Origen</a></p>
   </div>
+  <p class="caja cerca">Vives cerca de Cachagua, en la costa de la quinta región de Chile? Los martes y los jueves practicamos en persona. <a href="https://cachagua.schooloflove.cl/?utm_source=numeros&amp;utm_medium=web" target="_blank" rel="noopener">Ver las clases</a></p>
 </section>
 
 <section class="caja diez">
@@ -295,10 +313,6 @@ function pinta(f,d){
 }
 pinta([],[]);
 
-/* Lejos o cerca, por la hora del teléfono */
-var zona='';try{zona=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
-if(zona&&!/Santiago|Punta_Arenas|Coyhaique|Easter/.test(zona)){$('#cerca').hidden=true;$('#lejos').hidden=false}
-
 /* Cuentas */
 function cifras(t){return String(t).split('').map(Number)}
 function reduce(t){ // devuelve el número entre 1 y 11 y la cuenta escrita
@@ -353,6 +367,7 @@ function muestra(N,d,m,a){
     av.textContent='El '+v+' te sale '+['','','dos','tres','cuatro','cinco'][l.length]+' veces: en '+l.slice(0,-1).join(', ')+' y en '+l[l.length-1]+'. '+(fz&&ds?'Es una fuerza que ya tienes y también lo que te toca trabajar.':ds?'Ese cuerpo te está hablando más fuerte.':'Es una fuerza con la que puedes contar.');}
   $('#k-titulo').textContent=k===11?'Cómo se trabajan los diez':'Cómo se trabaja '+c.corto;
   $('#k-man').textContent=c.mantra;$('#k-med').textContent=c.meditacion;$('#k-kri').textContent=c.kriya;
+  if($('#p-titulo'))$('#p-titulo').textContent=k===11?'Los diez cuerpos se trabajan practicando':c.corto.charAt(0).toUpperCase()+c.corto.slice(1)+' se trabaja practicando';
   $('#r-texto').textContent='Son tres minutos en audio, con una lámina que muestra las posturas, para '+c.corto+'. '+(EN_PAGINA?'Aquí la tienes.':'Pídela por WhatsApp y te llega durante el día.');
   $('#r-wa0').textContent='Pedir la práctica de mi '+k;$('#r-wa0').href=$('#r-wa').href='https://wa.me/'+TEL+'?text='+encodeURIComponent('Hola Satya, saqué mis cinco números. Mi camino es el '+k+', '+c.corto+'. Los otros: alma '+N.alma.v+', karma '+N.karma.v+', regalo '+N.regalo.v+' y destino '+N.destino.v+'. Me mandas la práctica?');
   if(EN_PAGINA){$('#r-aqui').hidden=false;$('#r-audio').src='/numeros-img/practica-'+k+'.mp3';$('#r-lamina').href='/numeros-img/lamina-'+k+'.jpg';
