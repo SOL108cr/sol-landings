@@ -9,8 +9,8 @@ DTSTAMP:20261230T220000Z
 DTSTART:20270111T141100Z
 DTEND:20270111T143300Z
 SUMMARY:11:11 · El decreto, juntos y en vivo
-DESCRIPTION:Once del uno. Las doce líneas\, una por respiración\, con Satya. El enlace te llega por correo ese día.\nhttps://vuelveati.schooloflove.cl/decreto?ya=1#juntos
-URL:https://vuelveati.schooloflove.cl/decreto?ya=1#juntos
+DESCRIPTION:Once del uno. Las doce líneas\, una por respiración\, con Satya. Ese día entras por aquí:\nhttps://vuelveati.schooloflove.cl/decreto/entrar
+URL:https://vuelveati.schooloflove.cl/decreto/entrar
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:En diez minutos\, el decreto juntos

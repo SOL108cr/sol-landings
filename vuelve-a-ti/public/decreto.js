@@ -22,17 +22,19 @@
     }
     // El lunes 11 a las 11:11 de Chile, en la hora de cada teléfono. Se esconde al terminar.
     var cita = new Date(Date.UTC(2027, 0, 11, 14, 11)), ahora = t ? d : new Date();
-    if (ahora.getTime() > cita.getTime() + 22 * 60000) $('juntos').hidden = true;
+    if (t && /^\d{4}$/.test(q.get('utc') || '')) ahora = new Date(Date.UTC(+t[1], t[2] - 1, +t[3], +q.get('utc').slice(0, 2), +q.get('utc').slice(2)));  // solo para pruebas
+    if (ahora.getTime() > cita.getTime() + 30 * 60000) $('juntos').hidden = true;
     else {
       var h = cita.toLocaleTimeString('es', {hour: 'numeric', minute: '2-digit', hour12: false});
       if (h !== '11:11') $('hora').textContent = 'En tu teléfono son las ' + h;
-      if (hoy === 20270111) $('h-jun').textContent = 'Hoy lo decimos juntos';
+      if (hoy === 20270111) { $('h-jun').textContent = 'Hoy lo decimos juntos'; $('jnota').textContent = 'La entrada se abre aquí mismo, quince minutos antes.'; }
+      if (ahora.getTime() > cita.getTime() - 16 * 60000) { $('jnota').textContent = 'Si te pide esperar, está bien: te hago pasar en un momento.'; $('jcal').hidden = true; $('jent').hidden = false; }
     }
     // Grupo de WhatsApp: aparece solo cuando hay enlace
     if (GRUPO) { $('gwa').href = GRUPO; $('grupo').hidden = false; }
     var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     $('ios').hidden = !ios; $('g1').hidden = $('g2').hidden = ios;
-    if (!ios) { $('jcal').target = '_blank'; $('jcal').rel = 'noopener'; $('jcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('11:11 · El decreto, juntos y en vivo') + '&dates=20270111T141100Z/20270111T143300Z&details=' + encodeURIComponent('Once del uno. Las doce líneas, una por respiración, con Satya. El enlace te llega por correo ese día. https://vuelveati.schooloflove.cl/decreto?ya=1#juntos'); }
+    if (!ios) { $('jcal').target = '_blank'; $('jcal').rel = 'noopener'; $('jcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('11:11 · El decreto, juntos y en vivo') + '&dates=20270111T141100Z/20270111T143300Z&details=' + encodeURIComponent('Once del uno. Las doce líneas, una por respiración, con Satya. Ese día entras por aquí: https://vuelveati.schooloflove.cl/decreto/entrar'); }
   }
   // Video «El corazón y el decreto» (7:36): se carga al tocarlo. Al terminar vuelve la portada, así YouTube no alcanza a mostrar otros videos.
   var VIDEO = 'W6tvTikGV7I', caja = $('video'), ver = $('ver'), marco = null;
