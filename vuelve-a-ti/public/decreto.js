@@ -34,7 +34,7 @@
     if (GRUPO) { $('gwa').href = GRUPO; $('grupo').hidden = false; }
     var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     $('ios').hidden = !ios; $('g1').hidden = $('g2').hidden = ios;
-    if (!ios) { $('jcal').target = '_blank'; $('jcal').rel = 'noopener'; $('jcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('11:11 · El decreto, juntos y en vivo') + '&dates=20270111T141100Z/20270111T143300Z&details=' + encodeURIComponent('Once del uno. Las doce líneas, una por respiración, con Satya. Ese día entras por aquí: https://vuelveati.schooloflove.cl/decreto/entrar'); }
+    if (!ios) { $('jcal').target = '_blank'; $('jcal').rel = 'noopener'; $('jcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('11:11 · El decreto, todos a la misma hora') + '&dates=20270111T141100Z/20270111T143300Z&details=' + encodeURIComponent('Once del uno. Las doce líneas, una por respiración, con Satya. Ese día entras por aquí: https://vuelveati.schooloflove.cl/decreto/entrar'); }
   }
   // Video «El corazón y el decreto» (7:36): se carga al tocarlo. Al terminar vuelve la portada, así YouTube no alcanza a mostrar otros videos.
   var VIDEO = 'W6tvTikGV7I', caja = $('video'), ver = $('ver'), marco = null;
