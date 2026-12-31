@@ -382,7 +382,7 @@ function muestra(N,d,m,a){
   $('#k-titulo').textContent=k===11?'Cómo se trabajan los diez':'Cómo se trabaja '+c.corto;
   $('#k-man').textContent=c.mantra;$('#k-med').textContent=c.meditacion;$('#k-kri').textContent=c.kriya;
   if($('#p-titulo'))$('#p-titulo').textContent=k===11?'Los diez cuerpos se trabajan practicando':c.corto.charAt(0).toUpperCase()+c.corto.slice(1)+' se trabaja practicando';
-  $('#r-texto').textContent='Son tres minutos en audio, con una lámina que muestra las posturas, para '+c.corto+'. '+(EN_PAGINA?'Aquí la tienes.':'Pídela por WhatsApp y te llega durante el día.');
+  $('#r-texto').textContent='Son tres minutos en audio, con una lámina que muestra las posturas, para '+c.corto+'. '+(EN_PAGINA?'Aquí la tienes.'+(+k===10?' Si estás embarazada, en tu ciclo lunar, con la presión alta, o tienes epilepsia, vértigo o un problema del corazón, haz el último minuto largo y lento, sin la respiración de fuego.':''):'Pídela por WhatsApp y te llega durante el día.');
   $('#r-wa0').textContent='Pedir la práctica de mi '+k;$('#r-wa0').href=$('#r-wa').href='https://wa.me/'+TEL+'?text='+encodeURIComponent('Hola Satya, saqué mis cinco números. Mi camino es el '+k+', '+c.corto+'. Los otros: alma '+N.alma.v+', karma '+N.karma.v+', regalo '+N.regalo.v+' y destino '+N.destino.v+'.{{ZONA}} Me mandas la práctica?');
   if(EN_PAGINA){$('#r-aqui').hidden=false;$('#r-audio').src='/numeros-img/practica-'+k+'.mp3';$('#r-lamina').href='/numeros-img/lamina-'+k+'.jpg';
     $('#r-wa0').textContent='Ir a la práctica de mi '+k;$('#r-wa0').href='#r-texto';$('#r-wa0').removeAttribute('target');
