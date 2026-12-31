@@ -1,7 +1,6 @@
 # Corte valor de fundador (venció sáb 28-nov 23:59 Chile)
 /mantra/r /mantra 302
 /mantra/r/ /mantra 302
-/mantra/r/* /mantra 302
 /circulo https://chat.whatsapp.com/KXnWn2tNNPdKiQvT0Jj8Vn 302
 /circulo/ https://chat.whatsapp.com/KXnWn2tNNPdKiQvT0Jj8Vn 302
 /domingo https://us06web.zoom.us/j/86598928233?pwd=lWPbuJtIlVwAbm7RpJVu3BbcxwE1aT.1 302
@@ -116,3 +115,6 @@
 # Sala creada el mié 30-dic, solo para esa noche: sala de espera y micrófonos cerrados. No es la de los miembros.
 /noche/entrar https://us06web.zoom.us/j/89787396226?pwd=nAx4572Gf5TSfa133TNjFb7re8Faao.1 302
 /noche/entrar/ https://us06web.zoom.us/j/89787396226?pwd=nAx4572Gf5TSfa133TNjFb7re8Faao.1 302
+
+# REGLAS CON *: SIEMPRE AQUÍ, AL FINAL. Cloudflare cuenta como dinámica toda regla que venga después de una con *, y el tope es 100: con una arriba, el mié 30-dic se cayó la publicación de todo el sitio. Las reglas nuevas van antes de esta línea.
+/mantra/r/* /mantra 302
