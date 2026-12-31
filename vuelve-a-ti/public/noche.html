@@ -31,6 +31,7 @@ header{padding:34px 0 8px}
 @keyframes t{to{stroke-dashoffset:0}}
 h1{font:400 clamp(50px,14.5vw,88px)/.98 Gelasio,Georgia,serif;letter-spacing:-.02em;color:var(--ink);margin:0 0 16px}
 h1 i{color:var(--red)}
+.listo{background:var(--card);border-radius:14px;padding:16px 20px;margin:0 0 24px;line-height:1.45}.listo b{color:var(--ink)}
 .baj{font-size:20px;line-height:1.5;margin:0;max-width:30em}
 .caja{background:var(--ink);color:#FFFBF4;border-radius:18px;padding:28px 22px 24px;margin:30px 0 0}
 .caja p{margin:0 0 12px}
@@ -54,6 +55,7 @@ footer{margin:46px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);font
 <body>
 <div class="in">
 <header>
+<p class="listo" id="listo" hidden><b>Tu pago quedó listo 🙏</b><br>Esta página es tu entrada: guárdala.</p>
 <p class="k"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 7.2 4.800 11.200 12 12-7.200.8-11.200 4.800-12 12-.8-7.200-4.800-11.200-12-12C7.200 11.200 11.200 7.200 12 0z" fill="#A8431F"/></svg>Lunes 11 de enero, en vivo</p>
 <ul class="lista" id="lista" aria-label="Una lista de promesas para el año. Todas están tachadas, menos una: estar, cuando me hablan."><li>levantarme a las cinco</li><li>leer un libro por mes</li><li>ordenar toda la casa</li><li>contestar todos los mensajes</li><li>no perder la paciencia</li><li class="q">estar, cuando me hablan</li></ul>
 <h1>Una sola <i>cosa.</i></h1>
@@ -112,6 +114,8 @@ footer{margin:46px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);font
   var q=new URLSearchParams(location.search).get('t'), salto=q&&Date.parse(q)?Date.parse(q)-Date.now():0; // ?t=2027-01-11T23:50Z para probar
   var estado='';
   function $(i){return document.getElementById(i)}
+  // llega desde el pago de Hotmart con ?gracias=1 y otros datos de la compra: se muestra el aviso y se limpia la dirección
+  if(/[?&]gracias/.test(location.search)){$('listo').hidden=false; try{history.replaceState(null,'',location.pathname)}catch(e){}}
   function hora(z){return new Intl.DateTimeFormat('es',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:z}).format(new Date(INICIO)).replace(/^24/,'00')}
   function dia(z){return new Intl.DateTimeFormat('es',{weekday:'long',day:'numeric',month:'long',timeZone:z}).format(new Date(INICIO))}
   function pinta(){
