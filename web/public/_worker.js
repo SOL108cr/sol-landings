@@ -27,6 +27,18 @@ const VIEJAS = [
 const PROPIAS = new Set(['/', '/divine-touch', '/satya-y-navkiran', '/formaciones-school-of-love', '/kundalini-yoga', '/conciencia', '/libros', '/baja']);
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://assets.mailerlite.com https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; form-action 'self' https://assets.mailerlite.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
 
+// Al pegar una de estas direcciones en WhatsApp, Facebook o Telegram se ve nuestro título y nuestra foto, no los de claude.ai.
+// Solo cambia lo que lee el robot que arma esa vista previa: a las personas y a los buscadores se les sigue llevando con el 302.
+const TARJETA = {
+  '/cachemira': {
+    t: 'Cachemira, el llamado del Himalaya',
+    d: 'Peregrinación a Cachemira, India y Nepal. Inicios de agosto de 2027, con Satya y Jaidev. El mapa, los lugares y sus relatos.',
+    i: 'https://www.schooloflove.cl/i/og-cachemira.jpg',
+  },
+};
+const PREVIA = /whatsapp|facebookexternalhit|facebot|twitterbot|telegrambot|slackbot|linkedinbot|discordbot|skypeuripreview|pinterest/i;
+const tarjeta = (p, k, a) => new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${k.t}</title><meta name="description" content="${k.d}"><meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:locale" content="es_LA"><meta property="og:site_name" content="School of Love"><meta property="og:title" content="${k.t}"><meta property="og:description" content="${k.d}"><meta property="og:url" content="https://${CANON}${p}"><meta property="og:image" content="${k.i}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta http-equiv="refresh" content="0;url=${a}"></head><body><a href="${a}">${k.t}</a></body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Vary': 'User-Agent' } });
+
 const ir = (a, u, c) => {
   const d = new URL(a, u.origin);
   if (d.origin === u.origin) u.searchParams.forEach((v, k) => { if (/^utm_/.test(k)) d.searchParams.set(k, v); });
@@ -40,6 +52,7 @@ export default {
     const vivo = u.hostname === CANON;
     let p; try { p = decodeURIComponent(u.pathname); } catch (e) { p = u.pathname; }
     p = p.toLowerCase().replace(/\/+$/, '') || '/';
+    if (TARJETA[p] && PREVIA.test(req.headers.get('user-agent') || '')) return tarjeta(p, TARJETA[p], FUERA[p]);
     if (FUERA[p]) return ir(FUERA[p], u, 302);
     if (IGUAL[p]) return ir(IGUAL[p], u, 301);
     if (!PROPIAS.has(p) && !/\.[a-z0-9]{2,5}$/.test(p)) for (const [r, a] of VIEJAS) if (r.test(p)) return ir(a, u, 301);
