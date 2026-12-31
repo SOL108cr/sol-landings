@@ -33,7 +33,7 @@ const TARJETA = {
   '/cachemira': {
     t: 'Cachemira, el llamado del Himalaya',
     d: 'Peregrinación a Cachemira, India y Nepal. Inicios de agosto de 2027, con Satya y Jaidev. El mapa, los lugares y sus relatos.',
-    i: 'https://www.schooloflove.cl/i/og-cachemira.jpg',
+    i: 'https://www.schooloflove.cl/i/og-cachemira-lago.jpg',
   },
 };
 const PREVIA = /whatsapp|facebookexternalhit|facebot|twitterbot|telegrambot|slackbot|linkedinbot|discordbot|skypeuripreview|pinterest/i;
