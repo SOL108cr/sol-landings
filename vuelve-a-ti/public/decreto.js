@@ -77,11 +77,28 @@
     if ($('sitio').value) { abrir(true); return; }
     boton.disabled = true; boton.textContent = 'Abriendo…';
     var fd = new FormData(); fd.append('fields[name]', n); fd.append('fields[email]', e); fd.append('ml-submit', '1'); fd.append('anticsrf', 'true');
-    var c = new AbortController(), timer = setTimeout(function () { c.abort(); }, 15000);
-    fetch(URL_FORM, {method: 'POST', body: fd, signal: c.signal, referrerPolicy: 'no-referrer'})
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.success !== true) throw 0; }); })
-      .then(function () { try { localStorage.setItem(KEY, '1'); } catch (x) {} abrir(true); })
-      .catch(function () { aviso('No pudimos confirmar tu correo. Revisa que esté bien escrito y vuelve a intentarlo. Si necesitas ayuda, escríbenos a satya@schooloflove.cl.'); })
-      .finally(function () { clearTimeout(timer); boton.disabled = false; boton.textContent = ETIQUETA; });
+    // MailerLite a veces rechaza un correo bueno (403, control de abuso por red compartida). Se intenta tres veces y, si no pasa,
+    // el decreto se abre igual y se sigue intentando con la página abierta. Solo un correo mal escrito (422) detiene a la persona.
+    function pedir() {
+      var c = new AbortController(), timer = setTimeout(function () { c.abort(); }, 9000);
+      return fetch(URL_FORM, {method: 'POST', body: fd, signal: c.signal, referrerPolicy: 'no-referrer'})
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.success === true ? 'si' : r.status === 422 ? 'mal' : 'no'; }); })
+        .catch(function () { return 'no'; })
+        .finally(function () { clearTimeout(timer); });
+    }
+    function listo() { try { localStorage.setItem(KEY, '1'); } catch (x) {} boton.disabled = false; boton.textContent = ETIQUETA; abrir(true); }
+    function despues(esperas) {
+      if (!esperas.length) { $('sincorreo').hidden = false; return; }
+      setTimeout(function () { pedir().then(function (r) { if (r !== 'si') despues(esperas.slice(1)); }); }, esperas[0]);
+    }
+    var inicio = Date.now();
+    (function intento(k) {
+      pedir().then(function (r) {
+        if (r === 'si') { listo(); return; }
+        if (r === 'mal') { boton.disabled = false; boton.textContent = ETIQUETA; aviso('No pudimos confirmar tu correo. Revisa que esté bien escrito y vuelve a intentarlo.', email); return; }
+        if (k < 3 && Date.now() - inicio < 9000) { setTimeout(function () { intento(k + 1); }, 900 * k); return; }
+        listo(); despues([12000, 40000, 90000]);
+      });
+    })(1);
   });
 })();
