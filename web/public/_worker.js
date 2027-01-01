@@ -14,7 +14,7 @@ const FUERA = {
 const IGUAL = {
   '/sesion': '/sesiones', '/himalaya': '/cachemira', '/portal': '/portal-origen', '/regalo': '/#regalo', '/contacto': '/#contacto',
   '/nosotros': '/satya-y-navkiran', '/quienes-somos': '/satya-y-navkiran', '/about': '/satya-y-navkiran', '/satya': '/satya-y-navkiran', '/navkiran': '/satya-y-navkiran',
-  '/libro': '/libros', '/llaves-del-alma': '/libros', '/shaeluvae': '/libros', '/home': '/', '/inicio': '/', '/formaciones': '/formaciones-school-of-love', '/clases': '/kundalini-yoga',
+  '/libro': '/libros', '/llaves-del-alma': '/libros', '/shaeluvae': '/libros', '/home': '/', '/inicio': '/', '/formaciones': '/formaciones-school-of-love', '/clases': '/kundalini-yoga', '/cachagua': '/yoga-cachagua', '/respira-cachagua': '/yoga-cachagua', '/yoga-zapallar': '/yoga-cachagua',
   '/_manage-consent/unsubscribe': '/baja', '/unsubscribe': '/baja',
 };
 // Direcciones de la web vieja, cada una a su página más parecida (las que no tienen equivalente responden 404 con puertas).
@@ -25,7 +25,7 @@ const VIEJAS = [
   [/^\/(kundalini-yoga-|clases-|yoga-)/, '/kundalini-yoga'],
   [/(gratis|7-pasos|activacion-codigo)/, '/#regalo'],
 ];
-const PROPIAS = new Set(['/', '/divine-touch', '/satya-y-navkiran', '/formaciones-school-of-love', '/kundalini-yoga', '/conciencia', '/libros', '/baja']);
+const PROPIAS = new Set(['/', '/divine-touch', '/satya-y-navkiran', '/formaciones-school-of-love', '/kundalini-yoga', '/yoga-cachagua', '/conciencia', '/libros', '/baja']);
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://assets.mailerlite.com https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; form-action 'self' https://assets.mailerlite.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
 
 // Al pegar una de estas direcciones en WhatsApp, Facebook o Telegram se ve nuestro título y nuestra foto, no los de claude.ai.
@@ -59,6 +59,8 @@ export default {
     const vivo = u.hostname === CANON;
     let p; try { p = decodeURIComponent(u.pathname); } catch (e) { p = u.pathname; }
     p = p.toLowerCase().replace(/\/+$/, '') || '/';
+    // Google Search Console comprueba aquí que el sitio es de ellos: no borrar
+    if (p === '/google7d49ce9de429593a.html') return new Response('google-site-verification: google7d49ce9de429593a.html', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
     if (TARJETA[p] && PREVIA.test(req.headers.get('user-agent') || '')) return tarjeta(p, TARJETA[p], FUERA[p]);
     if (FUERA[p]) return ir(FUERA[p], u, 302);
     if (IGUAL[p]) return ir(IGUAL[p], u, 301);

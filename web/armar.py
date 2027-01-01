@@ -27,7 +27,7 @@ def faq(ps):
 def pie():
     return f'''<footer id="contacto"><div class="w">{h("p", "Satya y Navkiran", "firma")}<p>School of Love · Cachagua, Chile</p>
 <p><a class="b" href="{WA}">Escribirle a Satya por WhatsApp</a></p>
-<nav aria-label="Páginas"><a href="/satya-y-navkiran">Quiénes somos</a><a href="/divine-touch">Divine Touch</a><a href="/formaciones-school-of-love">Formaciones</a><a href="/libros">Libros</a><a href="/kundalini-yoga">Kundalini Yoga</a><a href="/conciencia">La conciencia</a></nav>
+<nav aria-label="Páginas"><a href="/satya-y-navkiran">Quiénes somos</a><a href="/divine-touch">Divine Touch</a><a href="/formaciones-school-of-love">Formaciones</a><a href="/libros">Libros</a><a href="/kundalini-yoga">Kundalini Yoga</a><a href="/yoga-cachagua">Yoga en Cachagua</a><a href="/conciencia">La conciencia</a></nav>
 <nav aria-label="Redes"><a href="https://www.instagram.com/schooloflove_sol/">Instagram</a><a href="https://www.youtube.com/@schooloflove108">YouTube</a><a href="mailto:satya@schooloflove.cl">satya@schooloflove.cl</a></nav>
 <p class="chico">Si buscabas una página nuestra de antes y llegaste aquí, escríbenos y te ayudamos a encontrarla. <a href="https://portal.schooloflove.cl/calma/privacidad/">Privacidad</a></p></div></footer>'''
 
@@ -59,15 +59,15 @@ def pagina(ruta, titulo, desc, cuerpo, grafo, img='/i/og.jpg', extra='', clase='
 '''
     open('public/' + ('index' if ruta == '/' else ruta.strip('/')) + '.html', 'w', encoding='utf-8').write(s)
 
-def hoja(ruta, titulo, desc, h1, entrada, img, alt, cuerpo, preguntas, grafo_extra=(), cierre=''):
+def hoja(ruta, titulo, desc, h1, entrada, img, alt, cuerpo, preguntas, grafo_extra=(), cierre='', hoy=HOY, hoyt=HOYT):
     url = D + ruta
-    g = [ORG, SAT, NAV, {"@type": "WebPage", "@id": url, "url": url, "name": titulo, "description": desc, "inLanguage": "es", "dateModified": HOY, "isPartOf": {"@id": D + "/#sitio"}, "publisher": {"@id": D + "/#escuela"}},
+    g = [ORG, SAT, NAV, {"@type": "WebPage", "@id": url, "url": url, "name": titulo, "description": desc, "inLanguage": "es", "dateModified": hoy, "isPartOf": {"@id": D + "/#sitio"}, "publisher": {"@id": D + "/#escuela"}},
          {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "School of Love", "item": D + "/"}, {"@type": "ListItem", "position": 2, "name": h1.replace('<br>', ' ')}]}, *grafo_extra]
     if preguntas:
         g.append({"@type": "FAQPage", "@id": url + "#preguntas", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a).replace('||', ' ')}} for q, a in preguntas]})
     c = f'''<article class="w hoja">{h("h1", h1)}<p class="sub">{entrada}</p>
 {f'<img class="ancha" src="{img}" alt="{alt}" width="1200" height="800">' if img else ''}
-{cuerpo}{faq(preguntas) if preguntas else ''}{cierre}<p class="fecha">Escrito por School of Love. Actualizado el {HOYT}.</p></article>'''
+{cuerpo}{faq(preguntas) if preguntas else ''}{cierre}<p class="fecha">Escrito por School of Love. Actualizado el {hoyt}.</p></article>'''
     pagina(ruta, titulo, desc, c, g, clase='interior')
 
 def puerta(img, alt, t, d, b, u):
@@ -174,8 +174,30 @@ hoja('/kundalini-yoga', 'Kundalini Yoga con Satya y Navkiran · en línea y en C
    ('Qué es un kriya?', 'Es una secuencia fija de respiración, movimiento, sonido y descanso, pensada para un efecto. Se respeta el orden y los tiempos.'),
    ('Qué es la respiración segmentada?', 'Es inhalar o exhalar en partes iguales y seguidas, por la nariz, en vez de hacerlo de una vez. Ayuda a llevar la mente al ritmo del aire.'),
    ('Dónde puedo practicar en línea?', 'En <a href="/portal-origen">Portal Origen</a>, la comunidad de School of Love. Hay encuentros en vivo los lunes a las 21:00 de Chile, y clases y meditaciones grabadas para practicar a tu ritmo.'),
-   ('Hay clases de yoga en Cachagua?', f'Sí. Desde el 5 de enero de 2027 son en persona, los martes a las 9:00 y los jueves a las 19:00, en Cachagua, comuna de Zapallar. <a href="{WA}">Escríbenos por WhatsApp</a> y te contamos dónde y cómo sumarte.'),
+   ('Hay clases de yoga en Cachagua?', 'Sí. Desde el 5 de enero de 2027 son en persona, los martes a las 9:00 y los jueves a las 19:00, en Café Maya, en Cachagua, comuna de Zapallar. <a href="/yoga-cachagua">Aquí está todo sobre las clases de yoga en Cachagua</a>.'),
    ('Por dónde empiezo?', 'Por algo corto. <a href="/#regalo">La práctica de regalo</a> dura seis minutos y no pide experiencia.')])
+
+# ---------- Yoga en Cachagua (1-ene-2027) ----------
+CACH = 'https://cachagua.schooloflove.cl/'
+hoja('/yoga-cachagua', 'Yoga en Cachagua y Zapallar · Kundalini Yoga y meditación · School of Love',
+  'Clases de yoga en Cachagua, comuna de Zapallar: Kundalini Yoga los martes a las 9:00 y meditación, mantra y respiración los jueves a las 19:00, en Café Maya. Para todos los niveles.',
+  'Yoga en Cachagua', 'Satya y Navkiran dan clases de yoga y meditación en Cachagua, en la comuna de Zapallar. Los martes a las 9:00 es Kundalini Yoga, y los jueves a las 19:00, meditación, mantra y respiración. Son en Café Maya, al costado del Colegio Pacífica, y puedes venir sin experiencia.',
+  '/i/clase.webp', 'Una clase de Kundalini Yoga con Satya, con los brazos en alto',
+  f'''<p class="cta"><a class="b" href="{CACH}?web">Ver las clases y reservar</a></p>
+<section>{h("h2", "Dos clases por semana")}<p><strong>Martes, de 9:00 a 10:30. Kundalini Yoga.</strong> Movimiento, respiración y meditación para empezar el día.</p>
+<p><strong>Jueves, de 19:00 a 20:30. Meditación, mantra y respiración.</strong> Con algo de movimiento antes, para preparar el cuerpo. Parte el 7 de enero de 2027.</p>
+<p>Puedes venir a una o a las dos. Hay catorce lugares por clase y se reservan por WhatsApp.</p></section>''',
+  [('Dónde son las clases de yoga en Cachagua?', 'En Café Maya, al costado del Colegio Pacífica. <a href="https://www.google.com/maps?q=-32.5753150,-71.4438829">Ver el punto exacto en el mapa</a>. Llega diez minutos antes.'),
+   ('Cuánto cuesta una clase?', f'Puedes venir a una clase suelta o tomar un pack de cuatro o de ocho. Los valores al día están en <a href="{CACH}?web">la página de las clases</a>.'),
+   ('Estoy de paso o vengo solo algunos días. Puedo ir?', 'Sí. Reservas una clase y vienes, sin inscripción ni mensualidad.'),
+   ('Queda cerca de Zapallar, La Laguna y Maitencillo?', 'Sí. Cachagua está entre Zapallar y La Laguna, por el camino de la costa, y desde Maitencillo se llega por la misma ruta.'),
+   ('Necesito experiencia o ser flexible?', 'No. Cada ejercicio se adapta, también sentado en una silla. Si estás embarazada o tienes alguna condición de salud, cuéntanos antes.'),
+   ('Qué tengo que llevar?', 'Ropa cómoda, agua, una manta y un mat.'),
+   ('En qué se diferencia el Kundalini Yoga de otras clases de yoga?', 'En que la respiración, el mantra y la meditación tienen tanto espacio como la postura. Se practica con los ojos cerrados y en secuencias con tiempos definidos. <a href="/kundalini-yoga">Aquí contamos más sobre el Kundalini Yoga</a>.'),
+   ('Quién da las clases?', 'Satya y Navkiran, profesores certificados de Kundalini Yoga y fundadores de School of Love. Son pareja, enseñaron en Costa Rica y hoy viven en Cachagua. <a href="/satya-y-navkiran">Conócelos</a>.'),
+   ('Y si no puedo ir en persona?', 'En <a href="/portal-origen">Portal Origen</a> practicamos en vivo los lunes a las 21:00 de Chile, desde cualquier lugar.')],
+  [{"@type": "Service", "@id": D + "/yoga-cachagua#clases", "name": "Respira Cachagua, clases de Kundalini Yoga y meditación", "serviceType": "Clases de yoga", "provider": {"@id": D + "/#escuela"}, "url": CACH, "areaServed": [{"@type": "Place", "name": x} for x in ("Cachagua", "Zapallar", "La Laguna de Zapallar", "Maitencillo", "Papudo")]}],
+  f'<p class="cta"><a class="b" href="{CACH}?web">Ver las clases y reservar</a></p>', hoy='2027-01-01', hoyt='1 de enero de 2027')
 
 # ---------- Formaciones (misma dirección que Google todavía muestra) ----------
 hoja('/formaciones-school-of-love', 'Formaciones de School of Love · Divine Touch y Kundalini Yoga',
@@ -215,8 +237,9 @@ pagina('/404', 'Esta página ya no está · School of Love', 'La página que bus
   f'<article class="w hoja">{h("h1", "Esta página ya no está")}<p class="sub">Quizás era de un encuentro que ya pasó. Lo que sigue vivo está aquí.</p><ul class="lista"><li><a href="/#regalo">Una práctica de regalo, de seis minutos</a></li><li><a href="/sesiones">Una sesión con Satya o con Navkiran</a></li><li><a href="/portal-origen">Practicar con nosotros en Portal Origen</a></li><li><a href="/divine-touch">Qué es Divine Touch</a></li><li><a href="/">Ir a la portada</a></li></ul></article>', [ORG], clase='interior', indexar=False)
 
 # ---------- Mapa del sitio, robots y llms.txt ----------
-PG = [('/', 'Portada'), ('/satya-y-navkiran', 'Quiénes son Satya y Navkiran'), ('/divine-touch', 'Qué es Divine Touch'), ('/libros', 'Los libros de Satya'), ('/kundalini-yoga', 'Qué es el Kundalini Yoga y dónde practicar'), ('/formaciones-school-of-love', 'Formaciones'), ('/conciencia', 'La conciencia como campo, texto y video')]
-open('public/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{D}{p if p != "/" else "/"}</loc><lastmod>{HOY}</lastmod></url>\n' for p, _ in PG) + '</urlset>\n')
+NUEVAS = {'/yoga-cachagua': '2027-01-01', '/kundalini-yoga': '2027-01-01'}
+PG = [('/', 'Portada'), ('/satya-y-navkiran', 'Quiénes son Satya y Navkiran'), ('/divine-touch', 'Qué es Divine Touch'), ('/libros', 'Los libros de Satya'), ('/kundalini-yoga', 'Qué es el Kundalini Yoga y dónde practicar'), ('/yoga-cachagua', 'Yoga en Cachagua y Zapallar: días, lugar y cómo es una clase'), ('/formaciones-school-of-love', 'Formaciones'), ('/conciencia', 'La conciencia como campo, texto y video')]
+open('public/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{D}{p if p != "/" else "/"}</loc><lastmod>{NUEVAS.get(p, HOY)}</lastmod></url>\n' for p, _ in PG) + '</urlset>\n')
 open('public/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {D}/sitemap.xml\n')
 open('public/llms.txt', 'w').write(f'''# School of Love
 
@@ -228,6 +251,7 @@ open('public/llms.txt', 'w').write(f'''# School of Love
 - [Una sesión de Divine Touch con Satya o con Navkiran]({D}/sesiones): unos noventa minutos, en línea o en Cachagua.
 - [Portal Origen]({D}/portal-origen): comunidad de práctica, en vivo los lunes a las 21:00 de Chile.
 - [Cachemira, el llamado del Himalaya]({D}/cachemira): peregrinación prevista para agosto de 2027, por confirmar.
+- [Clases de yoga en Cachagua, comuna de Zapallar, Chile]({D}/yoga-cachagua): Respira Cachagua, en Café Maya. Martes 9:00, Kundalini Yoga; jueves 19:00, meditación, mantra y respiración. Valores y reservas: https://cachagua.schooloflove.cl/
 - Contacto: satya@schooloflove.cl · WhatsApp +56 9 8310 8065
 ''')
 print('listo')
