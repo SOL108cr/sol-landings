@@ -25,7 +25,7 @@ const VIEJAS = [
   [/^\/(kundalini-yoga-|clases-|yoga-)/, '/kundalini-yoga'],
   [/(gratis|7-pasos|activacion-codigo)/, '/#regalo'],
 ];
-const PROPIAS = new Set(['/', '/divine-touch', '/satya-y-navkiran', '/formaciones-school-of-love', '/kundalini-yoga', '/yoga-cachagua', '/conciencia', '/libros', '/baja']);
+const PROPIAS = new Set(['/', '/divine-touch', '/satya-y-navkiran', '/formaciones-school-of-love', '/kundalini-yoga', '/yoga-cachagua', '/eventos', '/conciencia', '/libros', '/baja']);
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://assets.mailerlite.com https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; form-action 'self' https://assets.mailerlite.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
 
 // Al pegar una de estas direcciones en WhatsApp, Facebook o Telegram se ve nuestro título y nuestra foto, no los de claude.ai.

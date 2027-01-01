@@ -27,7 +27,7 @@ def faq(ps):
 def pie():
     return f'''<footer id="contacto"><div class="w">{h("p", "Satya y Navkiran", "firma")}<p>School of Love · Cachagua, Chile</p>
 <p><a class="b" href="{WA}">Escribirle a Satya por WhatsApp</a></p>
-<nav aria-label="Páginas"><a href="/satya-y-navkiran">Quiénes somos</a><a href="/divine-touch">Divine Touch</a><a href="/formaciones-school-of-love">Formaciones</a><a href="/libros">Libros</a><a href="/kundalini-yoga">Kundalini Yoga</a><a href="/yoga-cachagua">Yoga en Cachagua</a><a href="/conciencia">La conciencia</a></nav>
+<nav aria-label="Páginas"><a href="/satya-y-navkiran">Quiénes somos</a><a href="/divine-touch">Divine Touch</a><a href="/formaciones-school-of-love">Formaciones</a><a href="/libros">Libros</a><a href="/kundalini-yoga">Kundalini Yoga</a><a href="/yoga-cachagua">Yoga en Cachagua</a><a href="/eventos">Para eventos</a><a href="/conciencia">La conciencia</a></nav>
 <nav aria-label="Redes"><a href="https://www.instagram.com/schooloflove_sol/">Instagram</a><a href="https://www.youtube.com/@schooloflove108">YouTube</a><a href="mailto:satya@schooloflove.cl">satya@schooloflove.cl</a></nav>
 <p class="chico">Si buscabas una página nuestra de antes y llegaste aquí, escríbenos y te ayudamos a encontrarla. <a href="https://portal.schooloflove.cl/calma/privacidad/">Privacidad</a></p></div></footer>'''
 
@@ -47,7 +47,7 @@ def pagina(ruta, titulo, desc, cuerpo, grafo, img='/i/og.jpg', extra='', clase='
 <meta property="og:type" content="website"><meta property="og:locale" content="es_LA"><meta property="og:site_name" content="School of Love">
 <meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{D+img}"><meta property="og:url" content="{url}">
 <link rel="preload" href="/i/titulo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/web.css?v=11">
+<link rel="stylesheet" href="/web.css?v=12">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body class="{clase}">
@@ -100,14 +100,16 @@ port = f'''<section class="hero"><picture><source media="(max-width:760px)" srcs
 {puerta("divine-touch", "Navkiran con los ojos cerrados, en silencio, durante una sesión", "Una sesión de Divine Touch", "Un encuentro solo para ti, con Satya o con Navkiran. Conversas, te recuestas, sueltas y vuelves a ti. En línea o en Cachagua.", "Ver cómo es una sesión", "/sesiones")}
 {puerta("meditar", "Satya y Navkiran meditando en una sala abierta a la selva", "La formación Divine Touch", "Para estudiar esta enseñanza completa: primero en ti y después, si lo sientes, para acompañar a otros. Hay lista de espera.", "Conocer la formación", "/formaciones-school-of-love")}
 {puerta("portal", "Satya y Navkiran sentados en una sala de bambú, con instrumentos y flores", "Portal Origen", "Nuestra comunidad. Nos encontramos en vivo los lunes a las 21:00 de Chile para meditar, cantar y practicar juntos, desde cualquier país.", "Entrar a Portal Origen", "/portal-origen")}
+{puerta("clase", "Una clase de Kundalini Yoga con Satya, con los brazos en alto", "Clases en Cachagua", "En persona, los martes en la mañana y los jueves en la tarde, en Café Maya. Kundalini Yoga, respiración, mantra y meditación.", "Ver las clases", "/yoga-cachagua")}
 {puerta("cachemira", "Una barca de madera cruza el lago Dal, en Cachemira, al amanecer", "Cachemira, el llamado del Himalaya", "Una peregrinación con Satya y Jaidev, en un grupo chico, a inicios de agosto de 2027. Fechas y ruta por confirmar.", "Conocer el viaje", "/cachemira")}
 </ul></section>
 <section class="franja" id="franja-decreto"><a class="w" href="/decreto">{h("h2", "Doce líneas para abrir tu 2027")}<span>El decreto con que abrimos cada clase de Divine Touch. Para decirlo en voz alta el 1 de enero, a las 11:11.</span><em>Abrir el decreto</em></a></section>
 <section class="w libros">{h("h2", "Dos libros de Satya")}<a class="tapas" href="/libros"><img src="/i/llaves.webp" alt="Tapa del libro Llaves del Alma, de Satya" width="620" height="878" loading="lazy"><img src="/i/shaeluvae.webp" alt="Tapa del libro Shaeluvaé, de Satya" width="620" height="878" loading="lazy"></a>
 <p><strong>Llaves del Alma:</strong> treinta y tres frases para abrir al azar, una por día. <strong>Shaeluvaé:</strong> decretos para decir en voz alta, con un rito de once minutos. Los dos nacieron dentro de Divine Touch.</p><p><a class="l" href="/libros">Conocer los libros</a></p></section>
 <section class="w nos"><img src="/i/conversar.webp" alt="Satya y Navkiran riendo, sentados junto a un armonio" width="1200" height="675" loading="lazy">{h("h2", "Quiénes somos")}
-<p>Somos pareja y fundamos School of Love juntos. Llevamos más de diez años enseñando a personas de distintos países. Hablamos de temas profundos en palabras simples, y tratamos de vivir lo mismo que enseñamos.</p>
-<p>Vivimos en Chile, en la costa de Cachagua. Enseñamos en español, en línea y en persona.</p><p><a class="l" href="/satya-y-navkiran">Conocer a Satya y a Navkiran</a></p></section>'''
+<p>Somos pareja y fundamos School of Love juntos. Llevamos más de diez años enseñando. Hablamos de temas profundos en palabras simples, y tratamos de vivir lo mismo que enseñamos.</p>
+<p>Vivimos cinco años en Costa Rica, donde dimos clases y formaciones a gente de muchos países. Hemos certificado a profesores de Europa, Estados Unidos, Canadá y Latinoamérica.</p>
+<p>Hoy vivimos en Chile, en la costa de Cachagua. Enseñamos en español, en línea y en persona, y también <a href="/eventos">en eventos</a>.</p><p><a class="l" href="/satya-y-navkiran">Conocer a Satya y a Navkiran</a></p></section>'''
 pagina('/', 'School of Love · Satya y Navkiran · Divine Touch, conciencia y Kundalini Yoga',
   'La escuela de Satya y Navkiran. Quién eres, qué es este mundo y cómo funciona lo que no se ve: Divine Touch, en sesiones, en formación y en una práctica de regalo.',
   port, [ORG, SAT, NAV, {"@type": "WebSite", "@id": D + "/#sitio", "url": D + "/", "name": "School of Love", "inLanguage": "es", "publisher": {"@id": D + "/#escuela"}},
@@ -159,9 +161,11 @@ hoja('/satya-y-navkiran', 'Quiénes son Satya y Navkiran · School of Love',
 <p>Es profesora de Kundalini Yoga y cofundadora de la escuela. Guía clases, meditaciones y sesiones de Divine Touch.</p>
 <p>Creó Divine Touch junto a Satya y recibe personas en sesiones uno a uno, en español y en inglés.</p></div></section>''',
   [('Qué es School of Love?', 'Es la escuela espiritual que Satya y Navkiran fundaron hace unos diez años. Su corazón es Divine Touch, la enseñanza propia de los dos sobre quiénes somos, qué es este mundo y cómo funciona el mundo espiritual. El Kundalini Yoga, la respiración, el mantra y la meditación son la práctica que la acompaña.'),
-   ('Dónde están?', 'En Cachagua, comuna de Zapallar, en la costa central de Chile. Antes vivieron en Costa Rica, donde también enseñaron. La mayor parte de lo que hacen es en línea.'),
+   ('Dónde están?', 'En Cachagua, comuna de Zapallar, en la costa central de Chile. Antes vivieron cinco años en Costa Rica, donde dieron clases y formaciones a gente de muchos países. La mayor parte de lo que hacen hoy es en línea.'),
+   ('Han formado a otros profesores?', 'Sí. Han certificado a profesores de Kundalini Yoga de Europa, Estados Unidos, Canadá y Latinoamérica. Ellos también siguen aprendiendo: han estudiado con maestros en India, Nepal, Indonesia y Estados Unidos.'),
+   ('Van a eventos?', 'Sí. Guían yoga, meditación y respiración en playas, corridas, hoteles y empresas, desde diez minutos. <a href="/eventos">Aquí está cómo lo hacen</a>.'),
    ('Cómo se puede practicar con ellos?', 'Hay tres formas: en vivo cada lunes en <a href="/portal-origen">Portal Origen</a>, en una <a href="/sesiones">sesión uno a uno</a>, o en <a href="/kundalini-yoga">clases de Kundalini Yoga</a>. Para probar primero, hay <a href="/#regalo">una práctica de regalo de seis minutos</a>.'),
-   ('Enseñan en otros idiomas?', 'La escuela funciona en español. Las sesiones uno a uno también pueden ser en inglés.')])
+   ('Enseñan en otros idiomas?', 'La escuela funciona en español. Las sesiones uno a uno también pueden ser en inglés.')], hoy='2027-01-01', hoyt='1 de enero de 2027')
 
 # ---------- Kundalini Yoga ----------
 hoja('/kundalini-yoga', 'Kundalini Yoga con Satya y Navkiran · en línea y en Cachagua · School of Love',
@@ -236,9 +240,35 @@ pagina('/baja', 'Darte de baja de nuestros correos · School of Love', 'Cómo sa
 pagina('/404', 'Esta página ya no está · School of Love', 'La página que buscabas ya no está, pero puedes seguir por aquí.',
   f'<article class="w hoja">{h("h1", "Esta página ya no está")}<p class="sub">Quizás era de un encuentro que ya pasó. Lo que sigue vivo está aquí.</p><ul class="lista"><li><a href="/#regalo">Una práctica de regalo, de seis minutos</a></li><li><a href="/sesiones">Una sesión con Satya o con Navkiran</a></li><li><a href="/portal-origen">Practicar con nosotros en Portal Origen</a></li><li><a href="/divine-touch">Qué es Divine Touch</a></li><li><a href="/">Ir a la portada</a></li></ul></article>', [ORG], clase='interior', indexar=False)
 
+# ---------- Para eventos (Satya, vie 1-ene-2027: para Run and Sand y otros organizadores; fotos sin turbante ni altar) ----------
+WAE = 'https://wa.me/56983108065?text=Hola%20Satya%2C%20vi%20la%20p%C3%A1gina%20de%20eventos.%20Te%20cuento%20del%20m%C3%ADo%3A%20'
+ev = f'''<section class="hero ev"><picture><img src="/i/e-meditar.webp" alt="Una mujer de espaldas medita sentada, con ropa de deporte, frente al mar" width="1080" height="1350" fetchpriority="high"></picture>
+<div class="w">{h("h1", "Yoga, meditación y respiración para tu evento")}<p class="sub">En la playa, antes de una corrida, en un hotel o en una empresa. Desde diez minutos, y sin que nadie tenga experiencia.</p>
+<a class="b" href="{WAE}">Cuéntanos de tu evento</a></div></section>
+<section class="w">{h("h2", "Según el tiempo que tengas")}
+<dl class="tiempos"><div><dt>10 a 20 minutos</dt><dd><strong>Una meditación corta.</strong> Se entra con una técnica de respiración, o pranayama, y a veces con un mantra. De pie o sentados, con la ropa que traigan. Para abrir la jornada, soltar los nervios antes de partir o volver a la calma al llegar.</dd></div>
+<div><dt>30 a 45 minutos</dt><dd><strong>Yoga suave y meditación.</strong> Movimiento para pies, caderas y espalda, respiración, y una meditación guiada para terminar.</dd></div>
+<div><dt>60 a 90 minutos</dt><dd><strong>Una clase completa de yoga.</strong> Movimiento y posturas, respiración, un buen descanso y una meditación más larga.</dd></div></dl>
+<p>La armamos contigo, según el lugar, la hora y la gente que esperas.</p></section>
+<section class="w"><img class="ancha" src="/i/e-respirar.webp" alt="Una alumna sentada, con las manos entrelazadas frente al pecho, en una clase en Costa Rica" width="1200" height="800" loading="lazy">{h("h2", "La meditación es nuestro fuerte")}
+<p>A mucha gente le dijeron que meditar es poner la mente en blanco. Lo intentó, no le resultó y lo dejó.</p>
+<p>Nosotros entramos por la respiración. La mente tiene algo simple que seguir, el pulso baja al botar el aire más lento, y el silencio llega sin forzarlo. Con un mantra pasa algo parecido: la voz hace el trabajo.</p>
+<p>Por eso las prácticas cortas también son meditación. En diez minutos, alguien que nunca ha meditado puede sentir de qué se trata.</p></section>
+<section class="w">{h("h2", "Quiénes somos")}<div class="dos"><div><img src="/i/e-satya.webp" alt="Satya, con camisa blanca, sonriendo" width="800" height="1000" loading="lazy">{h("h3", "Satya")}<p>Profesor certificado de Kundalini Yoga y de Hatha Yoga. Su especialidad es la meditación a través de la respiración y el mantra. Antes trabajó años como ejecutivo.</p></div>
+<div><img src="/i/navkiran.webp" alt="Navkiran, de blanco, sonriendo" width="700" height="929" loading="lazy">{h("h3", "Navkiran")}<p>Profesora de Kundalini Yoga. Fundó School of Love con Satya. Guían juntos las clases, las meditaciones y las formaciones.</p></div></div></section>
+<section class="w"><img class="ancha" src="/i/e-clase.webp" alt="Dos mujeres de espaldas, con los brazos arriba, en una clase de yoga abierta a los árboles" width="1200" height="800" loading="lazy">{h("h2", "De dónde venimos")}
+<p>Vivimos cinco años en Costa Rica, donde dimos clases y formaciones en centros de yoga, con gente de muchos países. Hemos certificado a profesores de Europa, Estados Unidos, Canadá y Latinoamérica.</p>
+<p>También seguimos aprendiendo. Hemos estudiado con maestros en India, Nepal, Indonesia y Estados Unidos.</p>
+<p>Hoy vivimos en Cachagua, Chile. Todos los lunes guiamos una meditación en vivo, en línea, para nuestra comunidad.</p></section>
+<section class="w"><img class="ancha baja" src="/i/e-mover.webp" alt="Un grupo en una postura de yoga, sobre mats de colores" width="1200" height="600" loading="lazy">{h("h2", "Lo que se necesita")}<p>Un espacio donde cada persona pueda estirar los brazos. Si el grupo es grande, un micrófono de cintillo y un parlante. El valor depende del tiempo, el lugar y el grupo.</p>
+<p><a class="b" href="{WAE}">Cuéntanos de tu evento</a></p></section>
+<section class="w">{h("h2", "Para conocernos más")}<ul class="lista"><li><a href="https://www.instagram.com/schooloflove_sol/">Instagram<small>269 mil personas nos siguen</small></a></li><li><a href="/portal-origen">Portal Origen<small>Nuestra comunidad de meditación en línea, con más de 340 personas</small></a></li><li><a href="/yoga-cachagua">Clases en Cachagua<small>Yoga los martes y meditación los jueves, en Café Maya</small></a></li></ul></section>'''
+DE = 'Yoga, meditación y respiración para eventos, corridas, hoteles y empresas. De diez minutos a una hora y media, en la playa o donde sea. Con Satya y Navkiran, desde Cachagua, Chile.'
+pagina('/eventos', 'Yoga, meditación y respiración para eventos · School of Love', DE, ev, [ORG, SAT, NAV, {"@type": "Service", "@id": D + "/eventos", "name": "Yoga, meditación y respiración para eventos", "serviceType": "Clase de yoga y meditación guiada para eventos", "description": DE, "url": D + "/eventos", "provider": {"@id": D + "/#escuela"}, "areaServed": {"@type": "Country", "name": "Chile"}}], img='/i/og-eventos.jpg', clase='interior')
+
 # ---------- Mapa del sitio, robots y llms.txt ----------
-NUEVAS = {'/yoga-cachagua': '2027-01-01', '/kundalini-yoga': '2027-01-01'}
-PG = [('/', 'Portada'), ('/satya-y-navkiran', 'Quiénes son Satya y Navkiran'), ('/divine-touch', 'Qué es Divine Touch'), ('/libros', 'Los libros de Satya'), ('/kundalini-yoga', 'Qué es el Kundalini Yoga y dónde practicar'), ('/yoga-cachagua', 'Yoga en Cachagua y Zapallar: días, lugar y cómo es una clase'), ('/formaciones-school-of-love', 'Formaciones'), ('/conciencia', 'La conciencia como campo, texto y video')]
+NUEVAS = {'/': '2027-01-01', '/eventos': '2027-01-01', '/satya-y-navkiran': '2027-01-01', '/yoga-cachagua': '2027-01-01', '/kundalini-yoga': '2027-01-01'}
+PG = [('/', 'Portada'), ('/satya-y-navkiran', 'Quiénes son Satya y Navkiran'), ('/divine-touch', 'Qué es Divine Touch'), ('/libros', 'Los libros de Satya'), ('/kundalini-yoga', 'Qué es el Kundalini Yoga y dónde practicar'), ('/yoga-cachagua', 'Yoga en Cachagua y Zapallar: días, lugar y cómo es una clase'), ('/eventos', 'Yoga, meditación y respiración para eventos, corridas, hoteles y empresas'), ('/formaciones-school-of-love', 'Formaciones'), ('/conciencia', 'La conciencia como campo, texto y video')]
 open('public/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{D}{p if p != "/" else "/"}</loc><lastmod>{NUEVAS.get(p, HOY)}</lastmod></url>\n' for p, _ in PG) + '</urlset>\n')
 open('public/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {D}/sitemap.xml\n')
 open('public/llms.txt', 'w').write(f'''# School of Love
